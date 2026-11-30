@@ -1,0 +1,891 @@
+{
+ "name": "NESJA Engage",
+ "version": 1,
+ "meta": {
+  "source": "local",
+  "repo": "nesja-engage (local folder, V1.1.6)",
+  "ref": "feature/v1.1.7-design-transformation@c8fbbfe",
+  "package": "apps/web",
+  "paths": {
+   "tokens": [
+    "apps/web/app/globals.css"
+   ],
+   "fonts": [
+    "@fontsource-variable/inter",
+    "@fontsource-variable/sora",
+    "@fontsource/ibm-plex-sans-arabic"
+   ],
+   "assets": [
+    "apps/web/public/brand"
+   ],
+   "docs": [
+    "apps/web/components/ui/primitives.tsx",
+    "apps/web/components/shell/logo.tsx",
+    "CLAUDE.md"
+   ]
+  },
+  "synced": "2026-11-22"
+ },
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Light"
+   },
+   {
+    "id": "dark",
+    "name": "Dark"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "bg",
+    "value": {
+     "light": "#f5f7fb",
+     "dark": "#0c1324"
+    },
+    "usage": "Page background (Cloud White in light, Midnight Core in dark). Never pure white for the page."
+   },
+   {
+    "name": "surface",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#111a2e"
+    },
+    "usage": "Cards, tables, fields, secondary buttons. Sits on bg."
+   },
+   {
+    "name": "surface-2",
+    "value": {
+     "light": "#eef1f6",
+     "dark": "#18233b"
+    },
+    "usage": "Inset areas: tab rails, neutral badges, Kbd, empty-state discs."
+   },
+   {
+    "name": "surface-3",
+    "value": {
+     "light": "#e5e9f0",
+     "dark": "#1f2b46"
+    },
+    "usage": "Deepest inset; nested panels inside surface-2."
+   },
+   {
+    "name": "elevated",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#16203a"
+    },
+    "usage": "Dialogs, sheets, menus and popovers; pair with shadow-elevated."
+   },
+   {
+    "name": "line",
+    "value": {
+     "light": "#dde3eb",
+     "dark": "#243150"
+    },
+    "usage": "Default hairline: card borders, header dividers, table rules."
+   },
+   {
+    "name": "line-strong",
+    "value": {
+     "light": "#c9d1dc",
+     "dark": "#33415f"
+    },
+    "usage": "Decorative strong dividers only. Not for control borders (use control-border)."
+   },
+   {
+    "name": "control-border",
+    "value": {
+     "light": "#848ea0",
+     "dark": "#5f6d8a"
+    },
+    "usage": "V1.1.7: borders of fields, selects, secondary buttons and chips. 3.3:1 on surface in both themes (WCAG 1.4.11). Replaces line-strong at 70-80% (1.5:1 in light)."
+   },
+   {
+    "name": "on-ok",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#0c1324"
+    },
+    "usage": "V1.1.7: text and icons on ok fills (success button). 6.3:1 light, 9.2:1 dark (was white 2.1:1 in dark)."
+   },
+   {
+    "name": "on-bad",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#0c1324"
+    },
+    "usage": "V1.1.7: text and icons on bad fills (danger button, urgent counters). 5.6:1 light, 6.6:1 dark (was white 2.8:1 in dark)."
+   },
+   {
+    "name": "on-warn",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#0c1324"
+    },
+    "usage": "V1.1.7: text on warn fills. 6.6:1 light, 9.6:1 dark."
+   },
+   {
+    "name": "ai",
+    "value": {
+     "light": "#377b96",
+     "dark": "#75cded"
+    },
+    "usage": "V1.1.7: AI marks (icons, active AI controls)."
+   },
+   {
+    "name": "ai-fg",
+    "value": {
+     "light": "#245367",
+     "dark": "#9adaf2"
+    },
+    "usage": "V1.1.7: text inside AI surfaces (ai-surface): 8.7:1 light, 10:1 dark."
+   },
+   {
+    "name": "ai-surface",
+    "value": {
+     "light": "#f2fafd",
+     "dark": "#10263a"
+    },
+    "usage": "V1.1.7: background of AI-generated or AI-assisting content."
+   },
+   {
+    "name": "ai-line",
+    "value": {
+     "light": "#9adaf2",
+     "dark": "#2d667d"
+    },
+    "usage": "V1.1.7: dashed hairline around AI surfaces. Dashed = generated; never a gradient wash."
+   },
+   {
+    "name": "prov-observed",
+    "value": {
+     "light": "#2c6fd6",
+     "dark": "#5cb2f0"
+    },
+    "usage": "V1.1.7 provenance: observed by the platform (ledger, telephony, channel). Solid outline + eye icon."
+   },
+   {
+    "name": "prov-computed",
+    "value": {
+     "light": "#5b6678",
+     "dark": "#a9b3c4"
+    },
+    "usage": "V1.1.7 provenance: deterministic calculation (governed metric, versioned rule). Solid outline + calculator icon."
+   },
+   {
+    "name": "prov-ai",
+    "value": {
+     "light": "#6b4fd8",
+     "dark": "#a08cf5"
+    },
+    "usage": "V1.1.7 provenance: AI-inferred interpretation. Dashed outline + spark icon; never presented as fact."
+   },
+   {
+    "name": "prov-human",
+    "value": {
+     "light": "#0b7d79",
+     "dark": "#2bd0cc"
+    },
+    "usage": "V1.1.7 provenance: entered or confirmed by a named reviewer. Solid outline + person icon."
+   },
+   {
+    "name": "prov-simulated",
+    "value": {
+     "light": "#a35a00",
+     "dark": "#f2a93b"
+    },
+    "usage": "V1.1.7 provenance: synthetic showcase or simulated integration. Hatched fill + flask icon."
+   },
+   {
+    "name": "rail",
+    "value": {
+     "light": "#0c1324",
+     "dark": "#080d1a"
+    },
+    "usage": "V1.1.7: reserved for a dark navigation rail."
+   },
+   {
+    "name": "fg",
+    "value": {
+     "light": "#222223",
+     "dark": "#f5f7fb"
+    },
+    "usage": "Body and heading text on bg, surface, surface-2 and elevated (15.9:1 light, 17:1 dark on surface)."
+   },
+   {
+    "name": "muted",
+    "value": {
+     "light": "#5b6678",
+     "dark": "#a9b3c4"
+    },
+    "usage": "Secondary text: labels, subtitles, captions, table meta. 5.9:1 on surface light; 8.0:1 dark."
+   },
+   {
+    "name": "subtle",
+    "value": {
+     "light": "#6b7588",
+     "dark": "#8b96aa"
+    },
+    "usage": "Tertiary text only (timestamps, hints). 4.6:1 on surface light; 5.6:1 dark. Not for text on surface-2 or surface-3 in light (below 4.5:1)."
+   },
+   {
+    "name": "link",
+    "value": {
+     "light": "#283dbf",
+     "dark": "#93a6ff"
+    },
+    "usage": "Inline links on surface and bg."
+   },
+   {
+    "name": "focus",
+    "value": {
+     "light": "#4b6bff",
+     "dark": "#6e87ff"
+    },
+    "usage": "2px focus-visible outline, 2px offset, on every interactive element. 4.4:1 on white, 4.9:1 on dark surface."
+   },
+   {
+    "name": "selected",
+    "value": {
+     "light": "rgba(87,194,233,0.16)",
+     "dark": "rgba(87,194,233,0.14)"
+    },
+    "usage": "Selected row / active nav item background (Sky tint, V1.1.7)."
+   },
+   {
+    "name": "hover",
+    "value": {
+     "light": "#eef1f6",
+     "dark": "#18233b"
+    },
+    "usage": "Hover background for ghost and secondary buttons, rows and menu items."
+   },
+   {
+    "name": "disabled",
+    "value": {
+     "light": "#c9d1dc",
+     "dark": "#33415f"
+    },
+    "usage": "Disabled fills and tracks."
+   },
+   {
+    "name": "ok",
+    "value": {
+     "light": "#12702f",
+     "dark": "#3ccf7a"
+    },
+    "usage": "Success status text, badges and the success button fill (text on it: on-ok). AA on its own 12% tint."
+   },
+   {
+    "name": "warn",
+    "value": {
+     "light": "#8f4e00",
+     "dark": "#f2a93b"
+    },
+    "usage": "Warning status text and badges. AA on its own 12% tint."
+   },
+   {
+    "name": "bad",
+    "value": {
+     "light": "#c42b2b",
+     "dark": "#ff6b6b"
+    },
+    "usage": "Error/danger text, badges and the danger button fill (text on it: on-bad)."
+   },
+   {
+    "name": "info",
+    "value": {
+     "light": "#3550e6",
+     "dark": "#93a6ff"
+    },
+    "usage": "Informational status text and badges."
+   },
+   {
+    "name": "grid",
+    "value": {
+     "light": "#e5e9f0",
+     "dark": "#243150"
+    },
+    "usage": "Chart gridlines."
+   },
+   {
+    "name": "axis",
+    "value": {
+     "light": "#5b6678",
+     "dark": "#a9b3c4"
+    },
+    "usage": "Chart axis labels and ticks."
+   },
+   {
+    "name": "series-1",
+    "value": {
+     "light": "#3f5ef0",
+     "dark": "#6e87ff"
+    },
+    "usage": "Categorical chart series 1, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-2",
+    "value": {
+     "light": "#0b9c98",
+     "dark": "#2bd0cc"
+    },
+    "usage": "Categorical chart series 2, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-3",
+    "value": {
+     "light": "#d9731f",
+     "dark": "#f0954a"
+    },
+    "usage": "Categorical chart series 3, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-4",
+    "value": {
+     "light": "#7c5ce0",
+     "dark": "#a08cf5"
+    },
+    "usage": "Categorical chart series 4, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-5",
+    "value": {
+     "light": "#d2487a",
+     "dark": "#ec6e9c"
+    },
+    "usage": "Categorical chart series 5, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-6",
+    "value": {
+     "light": "#5b6678",
+     "dark": "#a9b3c4"
+    },
+    "usage": "Categorical chart series 6, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-7",
+    "value": {
+     "light": "#b98900",
+     "dark": "#e0b83a"
+    },
+    "usage": "Categorical chart series 7, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "series-8",
+    "value": {
+     "light": "#2c8dd6",
+     "dark": "#5cb2f0"
+    },
+    "usage": "Categorical chart series 8, assigned in order. Always label series; never rely on colour alone."
+   },
+   {
+    "name": "ev-positive",
+    "value": {
+     "light": "#12702f",
+     "dark": "#3ccf7a"
+    },
+    "usage": "Evidence lane: verified positive. Always paired with a text label."
+   },
+   {
+    "name": "ev-failure",
+    "value": {
+     "light": "#c42b2b",
+     "dark": "#ff6b6b"
+    },
+    "usage": "Evidence lane: verified failure. Always paired with a text label."
+   },
+   {
+    "name": "ev-risk",
+    "value": {
+     "light": "#a35a00",
+     "dark": "#f2a93b"
+    },
+    "usage": "Evidence lane: risk / needs review. Always paired with a text label."
+   },
+   {
+    "name": "ev-ai",
+    "value": {
+     "light": "#6b4fd8",
+     "dark": "#a08cf5"
+    },
+    "usage": "Evidence lane: AI or lexicon interpretation (never a verified fact). Always paired with a text label."
+   },
+   {
+    "name": "ev-ops",
+    "value": {
+     "light": "#2c6fd6",
+     "dark": "#5cb2f0"
+    },
+    "usage": "Evidence lane: operational fact from the ledger. Always paired with a text label."
+   },
+   {
+    "name": "ev-unknown",
+    "value": {
+     "light": "#8a94a6",
+     "dark": "#8b96aa"
+    },
+    "usage": "Evidence lane: unknown / no basis. Always paired with a text label."
+   },
+   {
+    "name": "ev-agent",
+    "value": {
+     "light": "#3f5ef0",
+     "dark": "#6e87ff"
+    },
+    "usage": "Transcript and waveform: agent speaker. Always paired with a text label."
+   },
+   {
+    "name": "ev-customer",
+    "value": {
+     "light": "#0b9c98",
+     "dark": "#2bd0cc"
+    },
+    "usage": "Transcript and waveform: customer speaker. Always paired with a text label."
+   },
+   {
+    "name": "brand-50",
+    "value": "#f2fafd",
+    "usage": "Faintest brand tint."
+   },
+   {
+    "name": "brand-100",
+    "value": "#e4f5fb",
+    "usage": "Sky scale step 100; for intentional accents only."
+   },
+   {
+    "name": "brand-200",
+    "value": "#c6eaf8",
+    "usage": "Sky scale step 200; for intentional accents only."
+   },
+   {
+    "name": "brand-300",
+    "value": "#9adaf2",
+    "usage": "Brand badge text in dark mode."
+   },
+   {
+    "name": "brand-400",
+    "value": "#75cded",
+    "usage": "Primary button hover."
+   },
+   {
+    "name": "brand-500",
+    "value": "#57c2e9",
+    "usage": "Brand Sky. Primary button fill, switch on, brand accents; text on it is on-brand (7.8:1)."
+   },
+   {
+    "name": "brand-600",
+    "value": "#48a0c2",
+    "usage": "Primary button pressed."
+   },
+   {
+    "name": "brand-700",
+    "value": "#377b96",
+    "usage": "Brand-coloured text on light surfaces (4.7:1 on white), e.g. the 'Engage' word in the logo."
+   },
+   {
+    "name": "brand-800",
+    "value": "#2d667d",
+    "usage": "Brand badge text in light mode."
+   },
+   {
+    "name": "brand-900",
+    "value": "#245367",
+    "usage": "Sky scale step 900; for intentional accents only."
+   },
+   {
+    "name": "brand-950",
+    "value": "#193c4b",
+    "usage": "Sky scale step 950; for intentional accents only."
+   },
+   {
+    "name": "accent-50",
+    "value": "#eef1ff",
+    "usage": "Signal Blue scale step 50: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-100",
+    "value": "#dde3ff",
+    "usage": "Signal Blue scale step 100: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-200",
+    "value": "#bcc8ff",
+    "usage": "Signal Blue scale step 200: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-300",
+    "value": "#93a6ff",
+    "usage": "Info badge text in dark mode."
+   },
+   {
+    "name": "accent-400",
+    "value": "#6e87ff",
+    "usage": "Signal Blue scale step 400: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-500",
+    "value": "#4b6bff",
+    "usage": "Signal Blue. Field focus border and ring (25%), clickable-tile hover border, training/meeting/coaching state dots."
+   },
+   {
+    "name": "accent-600",
+    "value": "#3550e6",
+    "usage": "Signal Blue scale step 600: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-700",
+    "value": "#283dbf",
+    "usage": "Info badge text in light mode."
+   },
+   {
+    "name": "accent-800",
+    "value": "#22349a",
+    "usage": "Signal Blue scale step 800: links, selection, information, data emphasis."
+   },
+   {
+    "name": "accent-900",
+    "value": "#1f2f7a",
+    "usage": "Signal Blue scale step 900: links, selection, information, data emphasis."
+   },
+   {
+    "name": "midnight",
+    "value": "#0c1324",
+    "usage": "Midnight Core foundation: dark bg, ink badge fill in light mode."
+   },
+   {
+    "name": "cloud",
+    "value": "#f5f7fb",
+    "usage": "Cloud White foundation: light bg, ink badge text in light mode."
+   },
+   {
+    "name": "slate",
+    "value": "#5b6678",
+    "usage": "Slate Graphite: muted text, offline state dot."
+   },
+   {
+    "name": "silver",
+    "value": "#c9d1dc",
+    "usage": "Soft Silver: strong lines and disabled fills."
+   },
+   {
+    "name": "neural-teal",
+    "value": "#12c6c2",
+    "usage": "Neural Teal: legacy NESJA.OS accent. V1.1.7 moved the brand gradient and selection to Sky; keep for ecosystem alignment only."
+   },
+   {
+    "name": "sky",
+    "value": "#57c2e9",
+    "usage": "Alias of brand-500 kept as its own name in the source."
+   },
+   {
+    "name": "pewter",
+    "value": "#97999a",
+    "usage": "Decorative neutral only; never body text on white (2.9:1)."
+   },
+   {
+    "name": "charcoal",
+    "value": "#222223",
+    "usage": "Foreground ink and text on Sky."
+   },
+   {
+    "name": "on-brand",
+    "value": "#222223",
+    "usage": "Text and icons on brand-500 fills (7.8:1)."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Inter Variable",
+    "file": "fonts/InterVariable-latin-wght.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Sora Variable",
+    "file": "fonts/SoraVariable-latin-wght.woff2",
+    "weight": "100 800",
+    "style": "normal",
+    "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "IBM Plex Sans Arabic",
+    "file": "fonts/IBMPlexSansArabic-arabic-400.woff2",
+    "weight": "400",
+    "style": "normal",
+    "unicodeRange": "U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"
+   },
+   {
+    "family": "IBM Plex Sans Arabic",
+    "file": "fonts/IBMPlexSansArabic-arabic-500.woff2",
+    "weight": "500",
+    "style": "normal",
+    "unicodeRange": "U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"
+   },
+   {
+    "family": "IBM Plex Sans Arabic",
+    "file": "fonts/IBMPlexSansArabic-arabic-600.woff2",
+    "weight": "600",
+    "style": "normal",
+    "unicodeRange": "U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"
+   }
+  ],
+  "families": {
+   "sans": "\"Inter Variable\", Inter, \"IBM Plex Sans Arabic\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", \"Geeza Pro\", Tahoma, sans-serif",
+   "display": "\"Sora Variable\", Sora, \"IBM Plex Sans Arabic\", \"Inter Variable\", -apple-system, \"Segoe UI\", sans-serif",
+   "arabic": "\"IBM Plex Sans Arabic\", \"Inter Variable\", Inter, \"Noto Sans Arabic\", \"Geeza Pro\", Tahoma, sans-serif",
+   "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "page-title",
+      "fontSize": "20px",
+      "lineHeight": "28px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.025em",
+      "sample": "Interaction review",
+      "usage": "PageHeader h1 (font-display text-xl semibold tracking-tight). One per page."
+     },
+     {
+      "name": "logo-word",
+      "fontSize": "15px",
+      "lineHeight": "15px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.025em",
+      "sample": "NESJA Engage",
+      "usage": "The 'NESJA' word of the lockup (bold); 'Engage' uses the same size at 500 in brand-700."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "stat-value",
+      "fontSize": "24px",
+      "lineHeight": "32px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.025em",
+      "sample": "87.4%",
+      "usage": "StatTile and KPI values; always tabular figures."
+     },
+     {
+      "name": "card-title",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 600,
+      "sample": "Queue health",
+      "usage": "Card and dialog section titles."
+     },
+     {
+      "name": "body",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "sample": "Calls answered within the service level target.",
+      "usage": "Default UI text: page subtitles, table cells, buttons (at 500), field values."
+     },
+     {
+      "name": "body-medium",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 500,
+      "sample": "Approve evaluation",
+      "usage": "Medium buttons and emphasised cells."
+     },
+     {
+      "name": "label",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "sample": "Average handle time",
+      "usage": "Field labels, StatTile labels, tabs, small buttons; in muted."
+     },
+     {
+      "name": "caption",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "sample": "Updated 2 minutes ago",
+      "usage": "Card subtitles, hints, helper and error text."
+     },
+     {
+      "name": "badge",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "sample": "in review",
+      "usage": "Badge and StatusBadge text."
+     }
+    ]
+   },
+   {
+    "name": "Arabic",
+    "family": "arabic",
+    "styles": [
+     {
+      "name": "body-ar",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "sample": "مراجعة التفاعل",
+      "usage": "Body text when lang=ar / dir=rtl; Plex Arabic replaces Inter as the first face."
+     }
+    ]
+   },
+   {
+    "name": "Mono",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "kbd",
+      "fontSize": "10px",
+      "lineHeight": "14px",
+      "fontWeight": 400,
+      "sample": "⌘ K",
+      "usage": "Keyboard shortcut keycaps (Kbd)."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "note": "Tailwind 4 spacing steps used by the components (0.25rem base).",
+  "tokens": [
+   {
+    "name": "space-0.5",
+    "value": "2px",
+    "usage": "Badge vertical padding."
+   },
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Label to field gap; tab rail padding (2px is space-0.5)."
+   },
+   {
+    "name": "space-1.5",
+    "value": "6px",
+    "usage": "Icon to label gap in buttons; badge horizontal padding."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Inline gaps between controls."
+   },
+   {
+    "name": "space-2.5",
+    "value": "10px",
+    "usage": "Small button horizontal padding; logo mark to word gap."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Field horizontal padding; card header vertical padding; tab horizontal padding."
+   },
+   {
+    "name": "space-3.5",
+    "value": "14px",
+    "usage": "Medium button horizontal padding."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Card body and header horizontal padding; stat tile padding."
+   },
+   {
+    "name": "space-5",
+    "value": "20px",
+    "usage": "Page header bottom margin."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Gap between page sections."
+   },
+   {
+    "name": "space-12",
+    "value": "48px",
+    "usage": "Empty-state vertical padding."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "3px",
+    "usage": "Kbd keycaps, heatmap cells."
+   },
+   {
+    "name": "radius-md",
+    "value": "5px",
+    "usage": "Badges, tabs, menu items."
+   },
+   {
+    "name": "radius-lg",
+    "value": "6px",
+    "usage": "Buttons, fields, tab rails, chips (V1.1.7, was 8px)."
+   },
+   {
+    "name": "radius-xl",
+    "value": "8px",
+    "usage": "Cards, panels, stat tiles (V1.1.7, was 12px)."
+   },
+   {
+    "name": "radius-2xl",
+    "value": "12px",
+    "usage": "Dialogs and drawers."
+   },
+   {
+    "name": "radius-full",
+    "value": "9999px",
+    "usage": "Switch tracks and thumbs, avatars, status dots, filter chips."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-sm",
+    "value": "0 1px 2px 0 rgba(12,19,36,0.06)",
+    "usage": "Primary button and the active tab or segment (V1.1.7 softened)."
+   },
+   {
+    "name": "shadow-elevated",
+    "value": "0 1px 2px rgba(12,19,36,0.06), 0 8px 24px rgba(12,19,36,0.10)",
+    "usage": "Dialogs, sheets, menus, popovers on elevated."
+   }
+  ]
+ },
+ "size": {
+  "note": "Control heights.",
+  "tokens": [
+   {
+    "name": "control-sm",
+    "value": "28px",
+    "usage": "Small button height."
+   },
+   {
+    "name": "control-icon",
+    "value": "32px",
+    "usage": "Icon-only button (square)."
+   },
+   {
+    "name": "control-md",
+    "value": "36px",
+    "usage": "Medium button, input and select height."
+   }
+  ]
+ }
+}

@@ -1,8 +1,10 @@
 /*
- * NESJA.OS design tokens.
+ * NESJA design tokens, unified with NESJA.OS and NESJA Engage V1.1.7 (reference: design/nesja-tokens.json).
  * Brand palette (approved):
- *   Midnight Core  #0C1324   Neural Teal  #12C6C2   Signal Blue #4B6BFF
+ *   Sky #57C2E9 (identity accent)   Pewter #97999A (decorative only)   Charcoal #222223
+ *   Midnight Core  #0C1324   Signal Blue #4B6BFF
  *   Cloud White    #F5F7FB   Slate Graphite #5B6678 Soft Silver #C9D1DC
+ * The accent keeps the token name "teal" so existing utilities (text-teal, bg-teal/10) carry Sky without a rewrite.
  * Values are RGB triplets so Tailwind can apply alpha (bg-teal/20 etc).
  * "mist" is a derived text tone that keeps WCAG AA contrast on Midnight Core
  * (Slate Graphite is reserved for borders/decoration on dark surfaces).
@@ -13,8 +15,10 @@
   --midnight-800: 17 26 47;
   --midnight-700: 24 35 61;
   --midnight-600: 35 48 79;
-  --teal: 18 198 194;
-  --teal-soft: 115 224 221;
+  --teal: 87 194 233;       /* Sky #57C2E9 */
+  --teal-soft: 154 218 242; /* Sky 300 #9ADAF2 */
+  --pewter: 151 153 154;
+  --charcoal: 34 34 35;
   --signal: 75 107 255;
   --signal-soft: 150 168 255;
   --cloud: 245 247 251;
@@ -22,7 +26,7 @@
   --silver: 201 209 220;
   --mist: 154 165 184;
 
-  --radius-card: 1.25rem;
+  --radius-card: 0.75rem;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
   --dur-base: 280ms;

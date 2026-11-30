@@ -7,8 +7,8 @@
   html { color-scheme: dark; scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; }
   body { @apply bg-midnight text-cloud antialiased; font-feature-settings: "ss01", "cv11"; text-rendering: optimizeLegibility; }
   ::selection { background: rgb(var(--teal) / 0.3); color: rgb(var(--cloud)); }
-  :focus-visible { outline: 2px solid rgb(var(--teal)); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid rgb(var(--signal-soft)); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, h4 { text-wrap: balance; font-family: var(--font-display), var(--font-sans), sans-serif; }
   p { text-wrap: pretty; }
 }
 
