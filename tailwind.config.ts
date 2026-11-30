@@ -19,14 +19,21 @@ const config: Config = {
         graphite: token("graphite"),
         silver: token("silver"),
         mist: token("mist"),
+        sky: token("teal"),
+        pewter: token("pewter"),
+        charcoal: token("charcoal"),
       },
-      fontFamily: { sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       fontSize: {
-        "display-xl": ["clamp(2.6rem, 6vw, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.035em", fontWeight: "600" }],
-        "display-lg": ["clamp(2.1rem, 4.4vw, 3.5rem)", { lineHeight: "1.06", letterSpacing: "-0.03em", fontWeight: "600" }],
-        "display-md": ["clamp(1.7rem, 3vw, 2.4rem)", { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "600" }],
+        "display-xl": ["clamp(2.3rem, 5vw, 4rem)", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "600" }],
+        "display-lg": ["clamp(1.95rem, 3.9vw, 3.1rem)", { lineHeight: "1.06", letterSpacing: "-0.03em", fontWeight: "600" }],
+        "display-md": ["clamp(1.6rem, 2.7vw, 2.2rem)", { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "600" }],
       },
-      borderRadius: { xl: "0.875rem", "2xl": "1.25rem", "3xl": "1.75rem" },
+      // NESJA Engage V1.1.7 radii (calmer): controls 6px, cards 8px, panels and dialogs 12px
+      borderRadius: { lg: "0.375rem", xl: "0.5rem", "2xl": "0.75rem", "3xl": "1rem" },
       boxShadow: {
         panel: "0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.6)",
         glow: "0 0 0 1px rgb(var(--teal) / 0.35), 0 10px 40px -10px rgb(var(--teal) / 0.45)",

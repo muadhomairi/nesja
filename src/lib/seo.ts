@@ -21,7 +21,7 @@ export const organizationJsonLd = () => ({
   "@type": "Organization",
   name: siteConfig.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/icon.svg`,
+  logo: `${siteConfig.url}/brand/nesja-symbol-512.png`,
   slogan: siteConfig.tagline,
   sameAs: Object.values(siteConfig.social).filter((u) => u.startsWith("https://")),
 });
