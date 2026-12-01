@@ -33,7 +33,7 @@ const engageTour = [
 
 /** Where each product can be seen in the hosted demos (checked 1 Dec 2026). */
 const demoCoverage: Record<string, string> = {
-  marketing: "Website enquiries arriving as leads in the NESJA.OS demo. Campaign tools join the demo as they are released.",
+  marketing: "NESJA.OS demo: campaigns, audiences, lead scoring, budgets and attribution. Campaign email delivery is simulated.",
   pipeline: "NESJA.OS demo: leads, opportunities, pipeline board, tenders and forecasts.",
   accounts: "NESJA.OS demo: Account 360, timeline and the account intelligence brief.",
   quote: "NESJA.OS demo: costing, BOQ, approvals and branded proposals.",
@@ -41,7 +41,7 @@ const demoCoverage: Record<string, string> = {
   engage: "NESJA Engage demo: 15,000 synthetic conversations and 100 playable sample recordings, opened from NESJA.OS with the same sign-in.",
   success: "NESJA.OS demo: customer health, success reviews and renewal plans.",
   intelligence: "NESJA.OS demo: executive reviews, dashboards and report builder.",
-  ai: "NESJA.OS demo: rule-based deal-win signals and meeting briefs. Engage demo: simulated summaries and agent assistance.",
+  ai: "NESJA AI is on the roadmap. The Engage demo shows simulated agent assistance, and NESJA.OS shows rule-based deal-win signals and meeting briefs.",
 };
 
 export default function DemoPage() {

@@ -176,8 +176,8 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Standard dashboards", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Forecasting", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "Rule-based assistance (deal-win signals, meeting briefs)", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "Generative NESJA AI", values: { essential: false, professional: "Early access", enterprise: "Early access" } },
+      { feature: "Bid / no-bid, deal-win signals and meeting briefs", values: { essential: false, professional: true, enterprise: true } },
+      { feature: "NESJA AI", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
     ],
   },
   {
@@ -205,7 +205,7 @@ export const productOffers: Record<string, string> = {
   engage: "Separate subscription, quoted by Sales",
   success: "Included from Professional",
   intelligence: "Standard dashboards from Essential; forecasting from Professional",
-  ai: "Rule-based assistance from Professional; generative AI in early access",
+  ai: "On the roadmap. Rule-based guidance is included in Pipeline and Accounts",
 };
 
 export const pricingFaqs = [

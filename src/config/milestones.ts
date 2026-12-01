@@ -12,7 +12,7 @@ export interface Milestone {
 }
 
 export const milestones: Milestone[] = [
-  { date: "2026-12-01", title: "NESJA Marketing joins NESJA.OS as the ninth product", body: "NESJA.OS is now presented as nine connected products. Website enquiry capture is available today; campaign tools are in early access.", products: ["marketing"], evidence: "nesja website PR (nine-product alignment); Marketing claims in src/config/modules.ts" },
+  { date: "2026-12-01", title: "NESJA Marketing joins NESJA.OS as the ninth product", body: "NESJA.OS is now nine connected products. NESJA Marketing is in early access, with campaigns, audiences, lead scoring and attribution in the NESJA.OS demo.", products: ["marketing"], evidence: "nesja-commercial-hub PR #14 merged 1 Dec 2026 18:31 UTC; nesja PR #6" },
   { date: "2026-12-01", title: "One sign-in and product switching", body: "People sign in once at NESJA and move between NESJA.OS and NESJA Engage from the app switcher, with a single sign-out. Validated with automated browser checks.", products: ["engage"], evidence: "nesja-commercial-hub PR #10, nesja-engage PR #11 (merged 1 Dec 2026); live acceptance 14/14 signed-in and 14/14 signed-out (nesja-os PR #8)" },
   { date: "2026-12-01", title: "NESJA runs its own business on NESJA.OS", body: "NESJA's own enquiries and pipeline now live in NESJA.OS, starting with website enquiries.", products: ["marketing", "pipeline"], evidence: "nesja-os PR #8 (Customer Zero, NESJA HQ); nesja website PR #5 lead intake" },
   { date: "2026-12-01", title: "Hosted NESJA Engage demonstration", body: "NESJA Engage opened for demonstrations at demo-engage.nesja.ai with about 15,000 synthetic conversations and 100 playable sample recordings. Calls, recordings and AI in the demo are simulated.", products: ["engage"], evidence: "Vercel nesja-engage domain demo-engage.nesja.ai (30 Nov 2026); nesja-engage PR #10 hosted-demo mode (1 Dec 2026)" },
@@ -29,8 +29,8 @@ export const milestones: Milestone[] = [
 
 /** What comes next. Shown with a Roadmap label; never with a date we cannot commit to. */
 export const nextMilestones = [
-  "Campaigns, audiences, lead scoring and attribution in NESJA Marketing",
+  "NESJA Marketing moving from early access to general availability",
+  "Governed NESJA AI across the products",
   "First customer companies onboarded to NESJA.OS",
   "Live telephony for NESJA Engage customers",
-  "Generative assistance across NESJA.OS, with cited sources",
 ];

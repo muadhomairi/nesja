@@ -4,7 +4,7 @@ Generated from `src/config/claims.ts` and `src/config/modules.ts` by `npm run cl
 
 Statuses: **Available**: In NESJA.OS today. Your company can use it once NESJA has set up your workspace. **Demo available**: Working in the hosted demo with synthetic data. Production use is arranged with NESJA. **Early access**: Being built or piloted. Offered to selected customers by arrangement. **Custom deployment**: Built, but needs setup specific to your organisation, such as your own carrier, provider account or licence. **Roadmap**: Planned. Not available today, and scope or timing may change.
 
-Totals: Available: 48 · Demo available: 9 · Early access: 7 · Custom deployment: 3 · Roadmap: 6
+Totals: Available: 43 · Demo available: 9 · Early access: 9 · Custom deployment: 4 · Roadmap: 8
 
 Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity register in muadhomairi/nesja-os `docs/genesis/maturity/`. Evidence without a repository prefix is in muadhomairi/nesja-commercial-hub; `engage:` is muadhomairi/nesja-engage.
 
@@ -12,19 +12,20 @@ Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity registe
 |---|---|---|---|---|---|
 | CORE-W01 | platform | Nine products run on one NESJA.OS core: one data model, one sign-in, one permission model. | Available | nesja-commercial-hub PR #10 (platform layer, entitlements, launcher) | CORE |
 | CORE-W02 | platform | One NESJA sign-in opens NESJA.OS and NESJA Engage, with an app switcher and single sign-out. | Available | nesja-commercial-hub PR #10 + nesja-engage PR #11; browser acceptance J1–J7 (project files genesis-acceptance/results-signed-in.json) | CORE |
-| CORE-W03 | platform | Each company's data is isolated in a shared, multi-company platform. | Available | nesja-commercial-hub PR #4 (row-level isolation on 208 tables, isolation tests) and PR #5 | CORE |
+| CORE-W03 | platform | Each company's data is isolated in a shared, multi-company platform. | Custom deployment | nesja-commercial-hub PR #4 (row-level isolation on 208 tables, isolation tests) and PR #5 | CORE |
 | CORE-W04 | platform | Hosted demonstrations of NESJA.OS and NESJA Engage with synthetic data. | Demo available | https://demo.nesja.ai and https://demo-engage.nesja.ai (hosted-demo banner, nesja-engage PR #10) | CORE |
 | CORE-W05 | platform | Self-service sign-up and free trial. | Roadmap | Built behind SELF_SIGNUP_ENABLED (nesja-commercial-hub PR #5) and switched off; website flag selfServeSignup off | CORE |
 | CORE-W06 | platform | Single sign-on with the customer's own identity provider (SAML / OIDC). | Roadmap | Not implemented; NESJA sign-in only | CORE |
 | CORE-W07 | platform | Email from NESJA.OS sent through the verified nesja.ai domain. | Available | Resend EU, nesja.ai verified 2026-11-30; nesja-commercial-hub PR #9 | CORE |
-| MKT-W00 | marketing | NESJA Marketing: Website enquiry capture is available today. Campaign tools are in early access and are being added to NESJA.OS now. | Early access | Derived from the capabilities below | MKT |
-| MKT-W01 | marketing | Website enquiry capture: Enquiries from your website arrive in NESJA.OS as leads with their source and campaign, ready to assign. | Available | PR #10 website lead intake; nesja src/services/leads/adapters/nesja.ts | MKT-03 |
-| MKT-W02 | marketing | Lead to opportunity: Qualified leads convert into opportunities in NESJA Pipeline with their history intact. | Available | src/app/(app)/leads/[id] | MKT |
-| MKT-W03 | marketing | Campaign management: Plan campaigns with goals, audiences, dates and owners. | Early access | In build: Build NESJA Marketing thread, nesja-os docs/genesis/maturity | MKT |
-| MKT-W04 | marketing | Audiences and lead scoring: Segment contacts and score leads on fit and engagement with rules you can read. | Early access | In build: Build NESJA Marketing thread | MKT |
-| MKT-W05 | marketing | Email campaigns with consent: Approval-gated campaign email with consent and unsubscribe handled for you. | Early access | In build: Build NESJA Marketing thread | MKT |
-| MKT-W06 | marketing | Campaign-to-revenue attribution: Follow each campaign through opportunities and contracts to revenue. | Early access | In build: Build NESJA Marketing thread | MKT |
-| MKT-W07 | marketing | Marketing budgets: Budget by campaign and channel, with spend against the pipeline it produced. | Roadmap | Planned in the maturity register | MKT |
+| MKT-W00 | marketing | NESJA Marketing: In early access: you can see campaigns, audiences, scoring and attribution in the NESJA.OS demo. Campaign email delivery is simulated in the demo. | Early access | Derived from the capabilities below | MKT |
+| MKT-W01 | marketing | Website enquiry capture: Enquiries from your website arrive in NESJA.OS as leads with their source and campaign codes, ready to assign. | Early access | PR #10 website lead intake, PR #14 campaign tracking | MKT-03 |
+| MKT-W02 | marketing | Campaign management: Plan campaigns with goals, audiences, dates and owners, with a second person approving launch. | Early access | PR #14 NESJA Marketing | MKT-02 |
+| MKT-W03 | marketing | Audiences and lead scoring: Segment contacts and score leads with rules you can read, and a clear qualified-lead threshold. | Early access | PR #14 NESJA Marketing | MKT-04 |
+| MKT-W04 | marketing | Email campaigns with consent: Prepare, preview and approve campaign email, with consent and unsubscribe handled for you. | Early access | PR #14 (delivery simulated in the demo) | MKT-07 |
+| MKT-W05 | marketing | Lead to opportunity: Qualified leads convert into opportunities in NESJA Pipeline with their history intact. | Early access | PR #14 NESJA Marketing | MKT-09 |
+| MKT-W06 | marketing | Campaign-to-revenue attribution: Follow each campaign through opportunities and contracts to revenue. | Early access | PR #14 NESJA Marketing | MKT-10 |
+| MKT-W07 | marketing | Budgets and content planning: Budget and spend by campaign, and a content plan for each one. | Early access | PR #14 NESJA Marketing | MKT-08 |
+| MKT-W08 | marketing | Marketing dashboard: Campaign and pipeline performance in one view. | Early access | PR #14 NESJA Marketing | MKT-01 |
 | PIP-W00 | pipeline | NESJA Pipeline: Available in NESJA.OS today, and in the hosted demo. | Available | Derived from the capabilities below | PIP |
 | PIP-W01 | pipeline | Leads and qualification: Bring in leads from web forms, imports and enquiries, check for duplicates and qualify them consistently. | Available | src/app/(app)/leads, leads/duplicates, imports | PIP |
 | PIP-W02 | pipeline | Configurable sales stages: Model your commercial process with stages, probabilities and required information. | Available | src/app/(app)/opportunities, admin configuration | PIP |
@@ -77,9 +78,8 @@ Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity registe
 | INT-W03 | intelligence | Dashboards and report builder: Prebuilt dashboards, a report builder and drill-down to the records behind every figure. | Available | src/app/(app)/dashboards, reports/builder, analytics/drill | INT |
 | INT-W04 | intelligence | Sales Command Center: A weekly view of targets, scheduled revenue and actions for each salesperson. | Available | src/lib/command-center.ts | INT |
 | INT-W05 | intelligence | Export: Excel exports of reports and registers, with the same figures as the screen. | Available | src/server/excel, src/server/export.ts | INT |
-| AI-W00 | ai | NESJA AI: Rule-based assistance is available today. Generative AI runs only where an AI service is set up for your workspace, and is simulated in the demo. | Early access | Derived from the capabilities below | AI |
-| AI-W01 | ai | Deal-win signals and bid / no-bid: Pursuit assessments and bid recommendations that name the record, rule and threshold behind each result. | Available | src/lib/deal-win.ts | AI |
-| AI-W02 | ai | Meeting preparation: An agenda and follow-ups built from the account record by visible rules. | Available | src/lib/account-brief.ts | AI |
-| AI-W03 | ai | Workflow automation: Rules that notify, assign and escalate when records change. | Available | src/server/automation.ts, src/lib/workflows.ts | AI |
-| AI-W04 | ai | Conversation summaries and agent assistance: Summaries, sentiment and assistance for agents in NESJA Engage. | Demo available | engage: AI features return 'unavailable' unless configured; simulated in the hosted demo | AI |
-| AI-W05 | ai | Generative assistance across NESJA.OS: Drafting, summaries and answers grounded in your records, with sources cited. | Early access | Planned in the maturity register; no AI service connected in NESJA.OS | AI |
+| AI-W00 | ai | NESJA AI: On the roadmap. Rule-based guidance is part of Pipeline and Accounts today, and AI in the Engage demo is simulated. | Roadmap | Derived from the capabilities below | AI |
+| AI-W01 | ai | Governed AI across NESJA.OS: Drafting, summaries and answers grounded in your records, with sources cited and every use governed. | Roadmap | nesja-os maturity register AI-01 (Roadmap); no AI service connected in NESJA.OS | AI-01 |
+| AI-W02 | ai | Risk and next-step suggestions: Opportunities and accounts flagged with the reason and a suggested next step. | Roadmap | nesja-os maturity register AI-01 | AI-01 |
+| AI-W03 | ai | Agent assistance in NESJA Engage: Conversation summaries, sentiment and suggestions for agents, shown simulated in the Engage demo. | Demo available | engage: AI features return 'unavailable' unless configured; simulated in the hosted demo | ENG |
+| AI-W04 | ai | Explainable rules today: Bid / no-bid, deal-win signals and meeting briefs already work by visible rules in Pipeline and Accounts. | Available | src/lib/deal-win.ts, src/lib/account-brief.ts (counted under PIP-03 and Accounts) | PIP-03 |
