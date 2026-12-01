@@ -4,11 +4,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav, type NavItem } from "@/config/navigation";
 import { ctas } from "@/config/ctas";
-import { siteConfig } from "@/config/site";
 
-// "Sign In" appears only once the NESJA application URL is configured;
-// until then the secondary header action is Talk to Sales (no dead links).
-const secondaryCta = siteConfig.appUrl ? ctas.signIn : ctas.talkToSales;
+// Log in always leads to /login, which routes customers, demo users and NESJA staff to the one NESJA sign-in.
+const secondaryCta = ctas.signIn;
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -105,6 +103,9 @@ export function Header() {
         <div className="flex items-center gap-1 min-[360px]:gap-2">
           <Link href={secondaryCta.href} className="hidden rounded-full px-4 py-2 text-[0.9375rem] font-medium text-silver transition-colors hover:text-cloud sm:inline-flex">
             {secondaryCta.label}
+          </Link>
+          <Link href={ctas.exploreDemo.href} className="hidden rounded-full px-4 py-2 text-[0.9375rem] font-medium text-silver transition-colors hover:text-cloud xl:inline-flex">
+            {ctas.exploreDemo.label}
           </Link>
           <ButtonLink href={ctas.bookDemo.href} size="sm" className="h-10 whitespace-nowrap px-3 min-[360px]:px-4 sm:px-5" track={{ event: "hero_demo_clicked", props: { location: "header" } }}>
             {ctas.bookDemo.label}
@@ -220,6 +221,7 @@ function MobileNav() {
         </ul>
         <div className="mt-auto grid gap-3 pt-8">
           <ButtonLink href={ctas.bookDemo.href} size="lg" arrow track={{ event: "hero_demo_clicked", props: { location: "mobile-nav" } }}>{ctas.bookDemo.label}</ButtonLink>
+          <ButtonLink href={ctas.exploreDemo.href} size="lg" variant="secondary">{ctas.exploreDemo.label}</ButtonLink>
           <ButtonLink href={secondaryCta.href} size="lg" variant="secondary">{secondaryCta.label}</ButtonLink>
         </div>
       </nav>

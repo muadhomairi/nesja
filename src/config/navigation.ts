@@ -19,10 +19,17 @@ export interface NavItem {
 
 export const mainNav: NavItem[] = [
   {
-    label: "Platform",
+    label: "Products",
     groups: [
-      { title: "The operating system", links: [{ label: "Platform overview", href: "/platform", description: "How NESJA.OS connects the commercial lifecycle" }] },
-      { title: "Modules", links: modules.map((m) => ({ label: m.name, href: `/platform/${m.slug}`, description: m.summary })) },
+      {
+        title: "NESJA products",
+        links: [
+          { label: "NESJA.OS", href: "/platform", description: "The Commercial Operating System: pipeline, costing, proposals, contracts and renewals" },
+          { label: "NESJA Engage", href: "/engage", description: "Customer experience and contact centre operations" },
+          { label: "Explore the demo", href: "/demo", description: "See both products with synthetic data, no sign-up" },
+        ],
+      },
+      { title: "NESJA.OS modules", links: modules.map((m) => ({ label: m.name, href: `/platform/${m.slug}`, description: m.summary })) },
     ],
     feature: { eyebrow: "Category", title: "What is a Commercial Operating System?", body: "Why connecting the commercial lifecycle beats adding another point tool.", href: "/resources/commercial-operating-system-manifesto", cta: "Read the Manifesto" },
   },
@@ -66,10 +73,10 @@ export const mainNav: NavItem[] = [
 ];
 
 export const footerNav: NavGroup[] = [
-  { title: "Platform", links: [{ label: "Overview", href: "/platform" }, ...modules.map((m) => ({ label: m.label, href: `/platform/${m.slug}` })), { label: "Pricing", href: "/pricing" }] },
+  { title: "Products", links: [{ label: "NESJA.OS", href: "/platform" }, { label: "NESJA Engage", href: "/engage" }, { label: "Explore the demo", href: "/demo" }, ...modules.map((m) => ({ label: m.label, href: `/platform/${m.slug}` })), { label: "Pricing", href: "/pricing" }] },
   { title: "Solutions", links: [{ label: "All solutions", href: "/solutions" }, ...roles.slice(0, 5).map((r) => ({ label: r.role, href: `/solutions/${r.slug}` })), { label: "Industries", href: "/industries" }] },
   { title: "Resources", links: [{ label: "NESJA Perspectives", href: "/resources" }, { label: "Manifesto", href: "/resources/commercial-operating-system-manifesto" }, { label: "Customer stories", href: "/customers" }, { label: "Integrations", href: "/integrations" }] },
-  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Security", href: "/security" }, { label: "Partners", href: "/partners" }, { label: "Contact", href: "/contact" }, { label: "Book a Demo", href: "/book-demo" }] },
+  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Security", href: "/security" }, { label: "Partners", href: "/partners" }, { label: "Contact Sales", href: "/contact?type=sales" }, { label: "Request a Demo", href: "/book-demo" }, { label: "Log in", href: "/login" }] },
 ];
 
 export const legalNav: NavLink[] = [

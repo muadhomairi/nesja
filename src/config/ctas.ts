@@ -4,7 +4,8 @@
  * contextual CTAs (proposal, integration, security) only where they fit.
  */
 export const ctas = {
-  bookDemo: { label: "Book a Demo", href: "/book-demo" },
+  bookDemo: { label: "Request a Demo", href: "/book-demo" },
+  exploreDemo: { label: "Explore Demo", href: "/demo" },
   explore: { label: "Explore NESJA", href: "/platform" },
   explorePlatform: { label: "Explore the Platform", href: "/platform" },
   exploreOS: { label: "Explore NESJA.OS", href: "/platform" },
@@ -17,5 +18,5 @@ export const ctas = {
   requestSecurity: { label: "Request Security Information", href: "/contact?type=security" },
   discussPartnership: { label: "Discuss a Partnership", href: "/contact?type=partnership" },
   startTrial: { label: "Start free trial", href: "/signup" },
-  signIn: { label: "Sign In", href: "/login" },
+  signIn: { label: "Log in", href: "/login" },
 } as const;

@@ -21,7 +21,7 @@ export async function parseBody<T>(req: Request, schema: ZodSchema<T>): Promise<
 }
 
 export function requestMeta(req: Request) {
-  return { userAgent: req.headers.get("user-agent") || "", referer: req.headers.get("referer") || "", submittedAt: new Date().toISOString() };
+  return { userAgent: req.headers.get("user-agent") || "", referer: req.headers.get("referer") || "", submittedAt: new Date().toISOString(), ip: clientIp(req) };
 }
 
 /** Page + form context for a lead. Falls back to the Referer path when the client sent none. */

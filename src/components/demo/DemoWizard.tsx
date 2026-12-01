@@ -6,14 +6,14 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { demoContactSchema, demoInterests, emailField, isFreeEmail, teamSizes, fieldErrors } from "@/lib/validation";
+import { demoContactSchema, demoInterests, emailField, isFreeEmail, teamSizes, fieldErrors, productInterests, productInterestLabels } from "@/lib/validation";
 import { postJson } from "@/lib/api-client";
 import { getAttribution, submissionContext } from "@/lib/attribution";
 import { track } from "@/lib/analytics";
 import { buildIcs } from "@/lib/ics";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
-import { TextField, FormAlert, Honeypot } from "@/components/ui/Field";
+import { TextField, SelectField, FormAlert, Honeypot } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 
@@ -37,6 +37,7 @@ export function DemoWizard() {
   const [teamSize, setTeamSize] = useState<TeamSize | "">("");
   const [interest, setInterest] = useState<Interest | "">("");
   const [context, setContext] = useState("");
+  const [product, setProduct] = useState<(typeof productInterests)[number] | "">("");
   const [hp, setHp] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
@@ -53,6 +54,8 @@ export function DemoWizard() {
     setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
     const q = new URLSearchParams(window.location.search);
     const mod = q.get("module");
+    const prod = q.get("product");
+    if (prod && (productInterests as readonly string[]).includes(prod)) setProduct(prod as (typeof productInterests)[number]);
     const int = q.get("interest");
     if (mod && moduleToInterest[mod]) setInterest(moduleToInterest[mod]);
     else if (int) { const m = demoInterests.find((i) => i.toLowerCase() === int.toLowerCase()); if (m) setInterest(m); }
@@ -108,7 +111,7 @@ export function DemoWizard() {
     if (!slot) return setErrors({ slot: "Choose a time that works for you." });
     setSubmitting(true); setFormError("");
     const res = await postJson<{ booking: Booking; requested: boolean; emailSent: boolean }>("/api/scheduling/book", {
-      email, name, company, teamSize, interest, slotId: slot.id, start: slot.start, end: slot.end, timezone: tz, context: context || undefined, attribution: getAttribution(),
+      email, name, company, teamSize, interest, product: product || undefined, slotId: slot.id, start: slot.start, end: slot.end, timezone: tz, context: context || undefined, attribution: getAttribution(),
       submission: submissionContext(context ? "book-demo:pricing" : "book-demo"), website: hp,
     });
     setSubmitting(false);
@@ -154,6 +157,7 @@ export function DemoWizard() {
             <div className="grid gap-5 sm:grid-cols-2">
               <TextField label="Full name" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
               <TextField label="Company" name="company" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} error={errors.company} />
+              <SelectField className="sm:col-span-2" label="Which product?" name="product" optional placeholder="Choose a product…" options={productInterests} optionLabels={productInterestLabels} value={product} onChange={(e) => setProduct(e.target.value as (typeof productInterests)[number])} />
             </div>
           </StepShell>
         )}
