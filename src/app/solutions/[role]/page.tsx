@@ -36,7 +36,7 @@ export default async function RolePage({ params }: Params) {
           {r.howNesjaHelps.map((h) => <li key={h.title} className="surface p-7"><Icon name="check" className="h-5 w-5 text-teal" /><h3 className="mt-4 font-semibold text-cloud">{h.title}</h3><p className="mt-2 text-sm leading-relaxed text-mist">{h.body}</p></li>)}
         </ul>
       </Section>
-      <Section id="modules" className="border-t border-white/[0.06]" eyebrow="Most used modules" title={`Where the ${r.role} works in NESJA`}>
+      <Section id="modules" className="border-t border-white/[0.06]" eyebrow="Most used products" title={`Where the ${r.role} works in NESJA`}>
         <ModuleGrid only={r.modules} />
       </Section>
       <Section id="other-roles" className="border-t border-white/[0.06]" eyebrow="Other roles" title="One system, shared across the commercial organisation.">

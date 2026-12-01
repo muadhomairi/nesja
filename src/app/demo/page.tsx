@@ -6,10 +6,12 @@ import { ProductJourney } from "@/components/sections/ProductJourney";
 import { buildMetadata } from "@/lib/seo";
 import { ctas } from "@/config/ctas";
 import { siteConfig } from "@/config/site";
+import { modules } from "@/config/modules";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 
 export const metadata: Metadata = buildMetadata({
   title: "Explore the NESJA demo",
-  description: "Explore NESJA.OS and NESJA Engage with realistic synthetic data: a guided tour without sign-up, demo workspaces for evaluation teams, or a personalised demonstration.",
+  description: "Explore the nine NESJA.OS products with realistic synthetic data: a guided tour without sign-up, demo workspaces for evaluation teams, or a personalised demonstration.",
   path: "/demo",
 });
 
@@ -29,11 +31,24 @@ const engageTour = [
   ["Operational intelligence", "Service level, handle time, resolution and sentiment."],
 ];
 
+/** Where each product can be seen in the hosted demos (checked 1 Dec 2026). */
+const demoCoverage: Record<string, string> = {
+  marketing: "NESJA.OS demo: campaigns, audiences, lead scoring, budgets and attribution. Campaign email delivery is simulated.",
+  pipeline: "NESJA.OS demo: leads, opportunities, pipeline board, tenders and forecasts.",
+  accounts: "NESJA.OS demo: Account 360, timeline and the account intelligence brief.",
+  quote: "NESJA.OS demo: costing, BOQ, approvals and branded proposals.",
+  contracts: "NESJA.OS demo: agreements, renewals and revenue assurance.",
+  engage: "NESJA Engage demo: 15,000 synthetic conversations and 100 playable sample recordings, opened from NESJA.OS with the same sign-in.",
+  success: "NESJA.OS demo: customer health, success reviews and renewal plans.",
+  intelligence: "NESJA.OS demo: executive reviews, dashboards and report builder.",
+  ai: "NESJA AI is on the roadmap. The Engage demo shows simulated agent assistance, and NESJA.OS shows rule-based deal-win signals and meeting briefs.",
+};
+
 export default function DemoPage() {
   return (
     <>
       <PageHero eyebrow="Explore the demo" title={<>See NESJA working, <span className="text-gradient">before you talk to anyone.</span></>}
-        intro="Both NESJA products run on realistic synthetic companies. Take the guided tour now, ask for a demo workspace for your evaluation team, or book a personalised demonstration.">
+        intro="The NESJA.OS demo runs on realistic synthetic companies. Take the guided tour now, ask for a demo workspace for your evaluation team, or book a personalised demonstration.">
         <ButtonLink href="#tour" size="lg" arrow>Start the guided tour</ButtonLink>
         <ButtonLink href={ctas.bookDemo.href} size="lg" variant="secondary">Request a personalised demo</ButtonLink>
       </PageHero>
@@ -59,6 +74,18 @@ export default function DemoPage() {
         <p className="mt-6 text-sm text-mist">Already have demo sign-in details? <a className="text-teal underline" href={`${siteConfig.apps.osDemo}/login`}>Open the NESJA.OS demo</a> or <a className="text-teal underline" href={`${siteConfig.apps.engageDemo}/login`}>the NESJA Engage demo</a>.</p>
       </Section>
 
+      <Section id="products" className="border-t border-white/[0.06]" eyebrow="What the demo shows" title="Nine products, and where to see each one."
+        intro="Everything in the demo uses synthetic data. Calls, recordings and AI in the Engage demo are simulated. A product's own page says what is available for production use.">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {modules.map((m) => (
+            <li key={m.slug} className="surface flex flex-col p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2"><Link href={`/platform/${m.slug}`} className="font-semibold text-cloud hover:text-teal">{m.name}</Link><StatusBadge status={m.availability} /></div>
+              <p className="mt-2 text-sm text-mist">{demoCoverage[m.slug]}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section id="tour" className="border-t border-white/[0.06] bg-midnight-900/40" eyebrow="Guided tour · NESJA.OS" title="From first signal to signed contract.">
         <ol className="mb-12 grid gap-4 md:grid-cols-3">
           {osTour.map(([t, b], i) => <li key={t} className="surface p-5"><span className="text-xs font-semibold text-teal">Step {i + 1}</span><h3 className="mt-1 font-semibold text-cloud">{t}</h3><p className="mt-1 text-sm text-mist">{b}</p></li>)}
@@ -74,7 +101,7 @@ export default function DemoPage() {
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/book-demo?product=both" arrow>{ctas.bookDemo.label}</ButtonLink>
           <ButtonLink href="/contact?type=sales" variant="secondary">{ctas.talkToSales.label}</ButtonLink>
-          <Link href="/engage" className="self-center text-sm text-teal underline">More about NESJA Engage</Link>
+          <Link href="/platform/engage" className="self-center text-sm text-teal underline">More about NESJA Engage</Link>
         </div>
       </Section>
     </>

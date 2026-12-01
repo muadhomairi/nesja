@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { modules } from "@/config/modules";
 import { Icon } from "@/components/ui/Icon";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { cn } from "@/lib/cn";
 
-export function ModuleGrid({ only, className }: { only?: string[]; className?: string }) {
+/** Product cards. With `showStatus`, each card shows its availability from the claims register. */
+export function ModuleGrid({ only, className, showStatus }: { only?: string[]; className?: string; showStatus?: boolean }) {
   const list = only ? modules.filter((m) => only.includes(m.slug)) : modules;
   return (
-    <ul className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4", className)}>
+    <ul className={cn("grid gap-4 sm:grid-cols-2", list.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4", className)}>
       {list.map((m) => (
         <li key={m.slug}>
           <Link href={`/platform/${m.slug}`} className="surface surface-hover group flex h-full flex-col p-6">
@@ -14,7 +16,9 @@ export function ModuleGrid({ only, className }: { only?: string[]; className?: s
               <Icon name={m.icon} />
             </span>
             <span className="mt-5 font-semibold text-cloud">{m.name}</span>
-            <span className="mt-1.5 text-sm leading-relaxed text-mist">{m.summary}</span>
+            <span className="mt-1.5 text-sm font-medium leading-relaxed text-silver">{m.promise}</span>
+            <span className="mt-1 text-sm leading-relaxed text-mist">{m.summary}</span>
+            {showStatus && <span className="mt-3"><StatusBadge status={m.availability} /></span>}
             <span className="mt-auto flex items-center gap-1 pt-5 text-sm font-medium text-teal opacity-80 transition-opacity group-hover:opacity-100">
               Explore <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </span>

@@ -1,7 +1,7 @@
 "use client";
 /**
- * Interactive system map: NESJA.OS at the centre, modules orbiting it.
- * Positions are computed from the module list, so adding a module to
+ * Interactive system map: NESJA.OS at the centre, its nine products orbiting it.
+ * Positions are computed from the product list, so adding a product to
  * src/config/modules.ts places it on the map automatically.
  */
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { useState } from "react";
 import { modules } from "@/config/modules";
 import { Icon } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { cn } from "@/lib/cn";
 
 const R = 40; // radius in % of the square stage
@@ -41,7 +42,7 @@ export function SystemMap() {
           <span className="text-lg font-bold tracking-wider text-cloud">NESJA<span className="text-teal">.OS</span></span>
           <span className="mt-1 text-[0.65rem] uppercase tracking-[0.18em] text-mist">Core</span>
         </div>
-        <ul aria-label="NESJA modules">
+        <ul aria-label="NESJA.OS products">
           {modules.map((m) => {
             const q = p(m.slug);
             const isActive = m.slug === active;
@@ -64,9 +65,9 @@ export function SystemMap() {
       <div className="md:hidden">
         <div className="mb-4 rounded-2xl border border-teal/50 bg-midnight-800 p-5 text-center shadow-glow">
           <span className="text-lg font-bold tracking-wider text-cloud">NESJA<span className="text-teal">.OS</span></span>
-          <p className="mt-1 text-xs text-mist">Every module runs on one core</p>
+          <p className="mt-1 text-xs text-mist">Every product runs on one core</p>
         </div>
-        <ul className="grid grid-cols-2 gap-2" aria-label="NESJA modules">
+        <ul className="grid grid-cols-2 gap-2" aria-label="NESJA.OS products">
           {modules.map((m) => (
             <li key={m.slug}>
               <button type="button" onClick={() => select(m.slug)} aria-pressed={m.slug === active}
@@ -82,6 +83,8 @@ export function SystemMap() {
       <div aria-live="polite" className="surface p-7 md:p-8">
         <p className="eyebrow text-[0.7rem]">{current.summary}</p>
         <h3 className="mt-3 text-2xl font-semibold text-cloud">{current.name}</h3>
+        <p className="mt-1 font-medium text-silver">{current.promise}</p>
+        <StatusBadge status={current.availability} className="mt-3" />
         <p className="mt-3 leading-relaxed text-mist">{current.intro}</p>
         <ul className="mt-5 space-y-2">
           {current.outcomes.map((o) => <li key={o} className="flex gap-2 text-sm text-silver"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-teal" />{o}</li>)}

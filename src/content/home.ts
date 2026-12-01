@@ -5,7 +5,7 @@
 export const hero = {
   eyebrow: "The Commercial Operating System",
   headline: ["Your commercial operation.", "One intelligent system."],
-  body: "NESJA.OS connects sales, marketing, quoting, contracts, communication, customer success and intelligence into one Commercial Operating System.",
+  body: "NESJA.OS connects marketing, sales, quoting, contracts, customer engagement, customer success and intelligence: nine products, one Commercial Operating System.",
   supporting: "See how NESJA can work across your commercial organisation.",
   streams: ["Marketing", "Sales", "Pipeline", "Revenue", "Contracts", "Communication", "Customer Success", "Intelligence"],
   outcome: "Growth",

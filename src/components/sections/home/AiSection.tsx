@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { aiCapabilities } from "@/content/home";
 import { Container } from "@/components/ui/Section";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Icon } from "@/components/ui/Icon";
 
 const lifecycle = [
@@ -19,7 +21,8 @@ export function AiSection() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow mb-4 justify-center"><Icon name="sparkle" className="h-4 w-4" /> NESJA AI</p>
           <h2 id="ai-title" className="text-display-lg text-cloud">Intelligence woven into every commercial motion.</h2>
-          <p className="mt-6 text-lg leading-relaxed text-mist">NESJA AI works across the commercial lifecycle rather than inside a standalone assistant.</p>
+          <p className="mt-6 text-lg leading-relaxed text-mist">NESJA AI is designed to work across the commercial lifecycle rather than inside a standalone assistant.</p>
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-mist"><StatusBadge status="roadmap" /> Rule-based guidance is in the products today. <Link href="/platform/ai" className="text-teal underline">See what is available</Link></p>
         </div>
 
         <div className="relative mt-16">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { brandStatements } from "@/config/site";
@@ -51,6 +52,10 @@ export default function AboutPage() {
       </Section>
       <Section id="ambition" className="border-t border-white/[0.06]" eyebrow="Our ambition" title="A global commercial platform, built from the start for scale.">
         <p className="max-w-3xl text-lg leading-relaxed text-mist">NESJA is designed for organisations of every size and in every region, with cloud, dedicated and sovereign deployment models. The product is available in English today, with Arabic on our roadmap. The Commercial Operating System is a new category, and NESJA sets out to define it.</p>
+      </Section>
+      <Section id="today" className="border-t border-white/[0.06]" eyebrow="Where we are" title="From one website to nine connected products."
+        intro="NESJA started with an idea: weave the commercial organisation together. NESJA.OS now brings nine products onto one core: Marketing, Pipeline, Accounts, Quote, Contracts, Engage, Success, Intelligence and AI.">
+        <Link href="/whats-new" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">See the milestones and what is available today</Link>
       </Section>
       <FinalCta location="about-final" />
     </>

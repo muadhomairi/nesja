@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/industries", 0.8), ...industries.map((i) => page(`/industries/${i.slug}`)),
     page("/resources", 0.7), ...resources.map((r) => page(`/resources/${r.slug}`, r.featured ? 0.8 : 0.6)),
     page("/customers", 0.5), page("/about", 0.6), page("/security", 0.7), page("/contact", 0.8), page("/integrations", 0.6),
-    page("/partners", 0.5),
+    page("/partners", 0.5), page("/whats-new", 0.7), page("/demo", 0.8),
     page("/privacy", 0.2), page("/terms", 0.2), page("/cookies", 0.2),
   ];
 }

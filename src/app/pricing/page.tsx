@@ -7,14 +7,17 @@ import { Faq } from "@/components/ui/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
-import { pricingConfig, pricingFaqs } from "@/config/pricing";
+import Link from "next/link";
+import { pricingConfig, pricingFaqs, productOffers } from "@/config/pricing";
+import { modules } from "@/config/modules";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { siteConfig } from "@/config/site";
 import { startingPrice } from "@/lib/pricing/calculate";
 import { ctas } from "@/config/ctas";
 
 export const metadata: Metadata = buildMetadata({
   title: "Pricing",
-  description: "Transparent per-user pricing for NESJA.OS, the Commercial Operating System for pipeline management, CPQ, contract management and customer success. Calculate your investment, book a demo or request a proposal.",
+  description: "Transparent per-user pricing for NESJA.OS, the Commercial Operating System, and how each of its nine products is offered. Calculate your investment, book a demo or request a proposal.",
   path: "/pricing",
 });
 
@@ -42,6 +45,18 @@ export default function PricingPage() {
       <section aria-label="Pricing and calculator" className="pb-20">
         <div className="container"><PricingExperience /></div>
       </section>
+      <Section id="products" className="border-t border-white/[0.06]" eyebrow="Nine products" title="Start with one product, or run them all."
+        intro="Every edition runs on the same NESJA.OS core. Here is how each product is offered today.">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {modules.map((m) => (
+            <li key={m.slug} className="surface flex flex-col p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2"><Link href={`/platform/${m.slug}`} className="font-semibold text-cloud hover:text-teal">{m.name}</Link><StatusBadge status={m.availability} /></div>
+              <p className="mt-1 text-sm text-silver">{m.promise}</p>
+              <p className="mt-2 text-sm text-mist">{productOffers[m.slug]}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section id="compare" className="border-t border-white/[0.06]" align="center" eyebrow="Compare" title="What each edition includes.">
         <ComparisonTable />
       </Section>

@@ -15,6 +15,19 @@ export interface Industry {
 
 export const industries: Industry[] = [
   {
+    slug: "bpo-managed-services",
+    name: "BPO & Managed Services",
+    seoTitle: "Commercial Operating System for BPO, Outsourcing and Managed Services",
+    headline: "Win, price and run outsourced services on one system.",
+    intro: "Outsourcing and managed-service providers sell people, processes and service levels. NESJA connects the bid, the manpower costing, the contract and the operation that delivers it.",
+    realities: ["Bids depend on accurate manpower and government cost build-ups", "Contracts carry service levels, obligations and long renewal cycles", "Delivery quality decides whether the client renews"],
+    applications: [
+      { title: "Tenders and manpower costing", body: "Bid / no-bid, manpower and government costs, and margin checks before the proposal goes out.", modules: ["pipeline", "quote"] },
+      { title: "Contracts and revenue assurance", body: "Obligations, renewals and a monthly check of contract value against what was invoiced.", modules: ["contracts", "success"] },
+      { title: "Contact centre operations", body: "Interactions, quality, workforce and coaching for the teams that deliver the service.", modules: ["engage", "intelligence"] },
+    ],
+  },
+  {
     slug: "financial-services",
     name: "Financial Services",
     seoTitle: "Commercial Operating System for Financial Services",
@@ -62,7 +75,7 @@ export const industries: Industry[] = [
     realities: ["Formal procurement cycles with defined stages", "Strict approval and documentation requirements", "Multi-year agreements with defined obligations"],
     applications: [
       { title: "Governed process", body: "Stage criteria and approvals that mirror formal procurement steps.", modules: ["pipeline", "quote"] },
-      { title: "Audit-ready history", body: "Every change, approval and communication recorded against the record.", modules: ["accounts", "engage"] },
+      { title: "Audit-ready history", body: "Every change, approval and communication recorded against the record.", modules: ["accounts", "pipeline"] },
       { title: "Long-term commitments", body: "Multi-year contract obligations and milestones visible to every team.", modules: ["contracts"] },
     ],
   },

@@ -100,7 +100,7 @@ export const pricingConfig = {
       tagline: "Core commercial execution",
       description: "Pipeline, accounts and activity in one connected system for teams standardising how they sell.",
       priceBook: { USD: { monthly: 99, "12m": 84, "24m": 74, "36m": 64 } },
-      includedModules: ["pipeline", "accounts", "engage", "intelligence"],
+      includedModules: ["pipeline", "accounts", "intelligence"],
       highlights: ["Lead, opportunity and pipeline management", "360° accounts and contacts", "Email and activity tracking", "Standard dashboards"],
       cta: "book-demo",
       minSeats: 1,
@@ -113,7 +113,7 @@ export const pricingConfig = {
       // Genesis (approval H-1 open): the proposed ladder $139 / $118 / $104 / $90 is not approved, so it is not
       // published. Professional is quoted by Sales until NESJA commercial leadership confirms a price.
       priceBook: null,
-      includedModules: ["pipeline", "accounts", "engage", "intelligence", "quote", "contracts", "success", "ai"],
+      includedModules: ["pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
       highlights: ["Everything in Essential", "CPQ, BOQ and bundle configuration", "Contract lifecycle and obligations", "Customer success and renewals", "Forecasting"],
       cta: "talk-to-sales",
       minSeats: 1,
@@ -125,7 +125,7 @@ export const pricingConfig = {
       tagline: "Organisation-wide Commercial OS",
       description: "For organisations running every commercial motion on NESJA, with dedicated environments and advanced governance.",
       priceBook: null,
-      includedModules: ["pipeline", "accounts", "engage", "intelligence", "quote", "contracts", "success", "ai"],
+      includedModules: ["pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
       highlights: ["Everything in Professional", "Dedicated environment on request", "Advanced integrations and governance", "Enterprise security reviews"],
       suitableFor: ["Large enterprises", "Private cloud", "Sovereign hosting", "Advanced integrations", "Enterprise security", "Dedicated environment", "High-volume communication", "Custom AI deployment"],
       cta: "talk-to-sales",
@@ -163,11 +163,12 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     ],
   },
   {
-    group: "Engage & success",
+    group: "Communications & success",
     rows: [
       { feature: "Email and activity tracking", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Customer success and renewals", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "Omnichannel (WhatsApp, SMS, voice)", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
+      { feature: "NESJA Engage (contact centre, WhatsApp, SMS, voice)", values: { essential: "Quoted separately", professional: "Quoted separately", enterprise: "Quoted separately" } },
+      { feature: "NESJA Marketing", values: { essential: "Early access", professional: "Early access", enterprise: "Early access" } },
     ],
   },
   {
@@ -175,7 +176,8 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Standard dashboards", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Forecasting", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "NESJA AI", values: { essential: false, professional: "Roadmap", enterprise: "Roadmap" } },
+      { feature: "Bid / no-bid, deal-win signals and meeting briefs", values: { essential: false, professional: true, enterprise: true } },
+      { feature: "NESJA AI", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
     ],
   },
   {
@@ -190,10 +192,27 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
   },
 ];
 
+/**
+ * How each of the nine products is offered. Prices above are unchanged; this only states which edition includes a
+ * product, or that it is quoted separately. Availability comes from the claims register (src/config/modules.ts).
+ */
+export const productOffers: Record<string, string> = {
+  marketing: "Early access, by arrangement",
+  pipeline: "Included from Essential",
+  accounts: "Included from Essential",
+  quote: "Included from Professional",
+  contracts: "Included from Professional",
+  engage: "Separate subscription, quoted by Sales",
+  success: "Included from Professional",
+  intelligence: "Standard dashboards from Essential; forecasting from Professional",
+  ai: "On the roadmap. Rule-based guidance is included in Pipeline and Accounts",
+};
+
 export const pricingFaqs = [
   { q: "How does contract length affect price?", a: "Longer agreements carry a lower price per user. Every price on this page states the commitment period it belongs to, and the calculator shows the total contract value before you speak to anyone." },
   { q: "Is the monthly price a commitment?", a: "No. Monthly pricing carries no long-term commitment. Prices for 12, 24 and 36-month terms are shown as a per-user monthly equivalent of a fixed-term agreement." },
   { q: "What is not included in the licence price?", a: "Implementation services, integration packs and usage-based consumption such as messaging and additional AI capacity are scoped separately. We quote these transparently before you commit." },
+  { q: "Can we buy one product on its own?", a: "Yes. Each NESJA.OS product can be adopted on its own, and the products you add later join the same core. Tell us which products you need and we will propose the right edition or bundle." },
   { q: "Can we start with some teams and expand?", a: "Yes. Many organisations start with one or two teams. Your agreement can be expanded as more teams move onto NESJA, and your account team will confirm how additional users are priced." },
   { q: "Do you support local currencies?", a: "Pricing is displayed in USD. Contact NESJA for applicable regional or enterprise commercial terms." },
   { q: "Can we receive a formal proposal?", a: "Yes. Request a proposal with your edition, number of users and preferred term, and NESJA will prepare a commercial proposal for your organisation." },
