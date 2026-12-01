@@ -13,6 +13,15 @@ export const siteConfig = {
   /** Where "Sign in" ultimately sends users once the NESJA application is connected. */
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  /**
+   * The NESJA applications. NEXT_PUBLIC_APP_URL is the NESJA sign-in (NESJA.OS hosts the shared NESJA identity);
+   * NESJA Engage opens through it without a second password.
+   */
+  apps: {
+    signIn: (process.env.NEXT_PUBLIC_APP_URL || "https://demo.nesja.ai").replace(/\/$/, ""),
+    osDemo: (process.env.NEXT_PUBLIC_OS_DEMO_URL || "https://demo.nesja.ai").replace(/\/$/, ""),
+    engageDemo: (process.env.NEXT_PUBLIC_ENGAGE_DEMO_URL || "https://demo-engage.nesja.ai").replace(/\/$/, ""),
+  },
   /** Optional overview video shown after booking. Hidden until a real URL is configured. */
   overviewVideoUrl: process.env.NEXT_PUBLIC_OVERVIEW_VIDEO_URL || "",
   /**

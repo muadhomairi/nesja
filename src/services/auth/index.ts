@@ -3,25 +3,26 @@
  * the user to the NESJA application's identity flow.
  *
  * AUTH_PROVIDER:
- *   none (default)  → sign-in points customers to their organisation's NESJA environment
- *   nesja-app       → redirect to {NEXT_PUBLIC_APP_URL}{AUTH_LOGIN_PATH}?login_hint=email
+ *   nesja-app (default) → redirect to {NEXT_PUBLIC_APP_URL}{AUTH_LOGIN_PATH}?login_hint=email
  *   oidc            → build an OpenID Connect authorization URL (OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_REDIRECT_URI)
- * ▶ REPLACE "none" once the NESJA application URL is live.
  */
 import { randomBytes } from "node:crypto";
 import { optionalEnv, requireEnv } from "@/lib/server/env";
+import { siteConfig } from "@/config/site";
 
 export type SignInResult =
   | { status: "redirect"; url: string }
   | { status: "not_configured"; message: string };
 
 export async function beginSignIn(email: string): Promise<SignInResult> {
-  const provider = optionalEnv("AUTH_PROVIDER", "none");
+  // Genesis: the NESJA sign-in (hosted by NESJA.OS) is the default; it lands people in the NESJA launcher.
+  const provider = optionalEnv("AUTH_PROVIDER", "nesja-app");
 
   if (provider === "nesja-app") {
-    const base = requireEnv("NEXT_PUBLIC_APP_URL").replace(/\/$/, "");
+    const base = siteConfig.apps.signIn;
     const url = new URL(`${base}${optionalEnv("AUTH_LOGIN_PATH", "/login")}`);
     url.searchParams.set("login_hint", email);
+    url.searchParams.set("next", "/launcher");
     return { status: "redirect", url: url.toString() };
   }
 

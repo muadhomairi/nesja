@@ -14,8 +14,9 @@ export async function POST(req: Request) {
     const result = await getLeadService().submit({
       type: "contact_sales",
       category: d.enquiryType,
-      contact: { name: d.name, email: d.email, company: d.company, role: d.role, country: d.country || undefined },
-      details: { message: d.message, enterprise: d.enterprise, companySize: d.companySize || undefined, estimatedUsers: d.estimatedUsers === "" ? undefined : d.estimatedUsers },
+      contact: { name: d.name, email: d.email, company: d.company, role: d.role || undefined, country: d.country || undefined, phone: d.phone || undefined },
+      details: { message: d.message, enterprise: d.enterprise, companySize: d.companySize || undefined, estimatedUsers: d.estimatedUsers === "" ? undefined : d.estimatedUsers, product: d.product || undefined, industry: d.industry || undefined },
+      consent: { contact: true },
       attribution: d.attribution,
       source: leadSource(req, d.submission),
       meta: requestMeta(req),
@@ -23,7 +24,8 @@ export async function POST(req: Request) {
     const { website: _hp, submission, ...summary } = d;
     void _hp;
     await Promise.all([
-      safeSend({ to: d.email, ...contactAcknowledgement({ name: d.name }) }),
+      // NESJA.OS already confirmed to the visitor (with their reference) when the lead went into the NESJA pipeline
+      result.acknowledged ? Promise.resolve(true) : safeSend({ to: d.email, ...contactAcknowledgement({ name: d.name }) }),
       notifyTeam(`${d.enquiryType} enquiry`, { ...summary, sourcePage: submission?.sourcePage, formContext: submission?.formContext, attribution: d.attribution?.lastTouch }),
     ]);
     return json({ ok: true, id: result.id });

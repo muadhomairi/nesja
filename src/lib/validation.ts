@@ -11,6 +11,12 @@ export const isFreeEmail = (email: string) => FREE_EMAIL_DOMAINS.includes(email.
 export const teamSizes = ["1–10", "11–50", "51–200", "201–500", "501–1,000", "1,000+"] as const;
 export const demoInterests = ["Pipeline", "Quoting", "Contracts", "Customer Success", "Communication", "Commercial Intelligence", "AI", "Everything"] as const;
 export const companySizes = ["1–50", "51–200", "201–1,000", "1,001–5,000", "5,000+"] as const;
+/** Product interest carried into the NESJA sales pipeline. */
+export const productInterests = ["nesja-os", "nesja-engage", "both", "not-sure"] as const;
+export const productInterestLabels: Record<(typeof productInterests)[number], string> = {
+  "nesja-os": "NESJA.OS (commercial operations)", "nesja-engage": "NESJA Engage (customer experience and contact centre)", both: "Both products", "not-sure": "Not sure yet",
+};
+export const industries = ["BPO / contact centre", "Managed services / IT services", "Professional services", "Staffing and outsourcing", "Telecommunications", "Financial services", "Government / public sector", "Retail and e-commerce", "Other"] as const;
 
 export const emailField = z.string().trim().min(1, "Enter your work email.").max(254).email("Enter a valid email address, like name@company.com.");
 const name = z.string().trim().min(2, "Enter your full name.").max(120);
@@ -33,7 +39,8 @@ export const submissionContextSchema = z.object({
 const honeypot = z.string().max(0).optional();
 
 export const demoContactSchema = z.object({ email: emailField, name, company });
-export const demoProfileSchema = z.object({ teamSize: z.enum(teamSizes, { errorMap: () => ({ message: "Choose your team size." }) }), interest: z.enum(demoInterests, { errorMap: () => ({ message: "Choose what you'd like to see." }) }) });
+export const demoProfileSchema = z.object({
+  product: z.enum(productInterests).optional(), teamSize: z.enum(teamSizes, { errorMap: () => ({ message: "Choose your team size." }) }), interest: z.enum(demoInterests, { errorMap: () => ({ message: "Choose what you'd like to see." }) }) });
 
 export const bookingSchema = demoContactSchema.merge(demoProfileSchema).extend({
   slotId: z.string().min(1, "Choose a time."),
@@ -53,8 +60,11 @@ export const contactSchema = z.object({
   name,
   email: emailField,
   company,
-  role: z.string().trim().min(2, "Enter your role.").max(120),
-  message: z.string().trim().min(10, "Tell us a little more (at least 10 characters).").max(4000),
+  role: z.string().trim().max(120).optional().or(z.literal("")),
+  phone: z.string().trim().max(40).regex(/^[+0-9 ()-]*$/, "Use digits, spaces and + only.").optional().or(z.literal("")),
+  product: z.enum(productInterests).optional().or(z.literal("")),
+  industry: z.enum(industries).optional().or(z.literal("")),
+  message: z.string().trim().min(5, "Tell us briefly what you need.").max(4000),
   enterprise: z.boolean().default(false),
   country: z.string().trim().max(80).optional().or(z.literal("")),
   companySize: z.enum(companySizes).optional().or(z.literal("")),

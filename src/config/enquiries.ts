@@ -35,6 +35,8 @@ const aliases: Record<string, Exclude<EnquiryCategory, "DEMO">> = {
   partnership: "PARTNERSHIP",
   partners: "PARTNERSHIP",
   general: "GENERAL",
+  support: "GENERAL",
+  demo: "SALES",
 };
 
 export function categoryFromParam(value: string | null | undefined): Exclude<EnquiryCategory, "DEMO"> | null {

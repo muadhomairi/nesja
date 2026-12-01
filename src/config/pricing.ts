@@ -110,11 +110,12 @@ export const pricingConfig = {
       name: "Professional",
       tagline: "Advanced commercial operations",
       description: "Adds quoting, contracts and customer success so the full commercial lifecycle runs on NESJA.",
-      // Awaiting confirmation by NESJA commercial leadership.
-      priceBook: { USD: { monthly: 139, "12m": 118, "24m": 104, "36m": 90 } },
+      // Genesis (approval H-1 open): the proposed ladder $139 / $118 / $104 / $90 is not approved, so it is not
+      // published. Professional is quoted by Sales until NESJA commercial leadership confirms a price.
+      priceBook: null,
       includedModules: ["pipeline", "accounts", "engage", "intelligence", "quote", "contracts", "success", "ai"],
-      highlights: ["Everything in Essential", "CPQ, BOQ and bundle configuration", "Contract lifecycle and obligations", "Customer success and renewals", "Forecasting and NESJA AI"],
-      cta: "book-demo",
+      highlights: ["Everything in Essential", "CPQ, BOQ and bundle configuration", "Contract lifecycle and obligations", "Customer success and renewals", "Forecasting"],
+      cta: "talk-to-sales",
       minSeats: 1,
       recommended: true,
     },
@@ -125,7 +126,7 @@ export const pricingConfig = {
       description: "For organisations running every commercial motion on NESJA, with dedicated environments and advanced governance.",
       priceBook: null,
       includedModules: ["pipeline", "accounts", "engage", "intelligence", "quote", "contracts", "success", "ai"],
-      highlights: ["Everything in Professional", "Dedicated or private-cloud environment", "Advanced integrations and governance", "Enterprise security reviews"],
+      highlights: ["Everything in Professional", "Dedicated environment on request", "Advanced integrations and governance", "Enterprise security reviews"],
       suitableFor: ["Large enterprises", "Private cloud", "Sovereign hosting", "Advanced integrations", "Enterprise security", "Dedicated environment", "High-volume communication", "Custom AI deployment"],
       cta: "talk-to-sales",
       minSeats: 1,
@@ -174,15 +175,16 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Standard dashboards", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Forecasting", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "NESJA AI", values: { essential: false, professional: true, enterprise: "Custom deployment" } },
+      { feature: "NESJA AI", values: { essential: false, professional: "Roadmap", enterprise: "Roadmap" } },
     ],
   },
   {
     group: "Platform & governance",
     rows: [
       { feature: "Role-based access", values: { essential: true, professional: true, enterprise: true } },
-      { feature: "Single sign-on (SSO)", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "Dedicated / private-cloud environment", values: { essential: false, professional: false, enterprise: true } },
+      { feature: "One NESJA sign-in across NESJA.OS and NESJA Engage", values: { essential: true, professional: true, enterprise: true } },
+      { feature: "Single sign-on with your identity provider (SSO)", values: { essential: false, professional: "Roadmap", enterprise: "Roadmap" } },
+      { feature: "Dedicated / private-cloud environment", values: { essential: false, professional: false, enterprise: "On request" } },
       { feature: "Sovereign hosting options", values: { essential: false, professional: false, enterprise: "On request" } },
     ],
   },
