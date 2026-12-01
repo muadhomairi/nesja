@@ -2,14 +2,15 @@
   "name": "nesja-os-website",
   "version": "1.0.0",
   "private": true,
-  "description": "NESJA.OS — The Commercial Operating System. Marketing website.",
+  "description": "NESJA.OS \u2014 The Commercial Operating System. Marketing website.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "claims:register": "tsx scripts/claims-register.ts"
   },
   "engines": {
     "node": ">=18.18"

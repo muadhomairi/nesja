@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Industries",
-  description: "How the NESJA.OS Commercial Operating System applies to financial services, telecommunications, healthcare, government, utilities, technology and more.",
+  description: "How the NESJA.OS Commercial Operating System applies to BPO and managed services, financial services, telecommunications, healthcare, government, utilities, technology and more.",
   path: "/industries",
 });
 

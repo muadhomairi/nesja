@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 import { ctas } from "@/config/ctas";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = buildMetadata({ title: "Log in", description: "Log in to NESJA: one sign-in for NESJA.OS and NESJA Engage.", path: "/login", noIndex: true });
+export const metadata: Metadata = buildMetadata({ title: "Log in", description: "Log in to NESJA.OS: one sign-in for every NESJA product your company uses.", path: "/login", noIndex: true });
 
 /**
  * The canonical NESJA log-in. Customers, demo users and NESJA administrators all continue to the one NESJA sign-in
@@ -20,15 +20,15 @@ export default function LoginPage() {
       <div className="relative grid w-full max-w-4xl gap-6 md:grid-cols-[1.1fr_0.9fr]">
         <div className="surface bg-midnight-800/80 p-8 md:p-10">
           <LogoMark className="h-10 w-10" />
-          <h1 className="mt-6 text-2xl font-semibold text-cloud">Log in to NESJA</h1>
-          <p className="mb-8 mt-2 text-sm text-mist">One sign-in for NESJA.OS and NESJA Engage. Customers, demo users and NESJA administrators all start here.</p>
+          <h1 className="mt-6 text-2xl font-semibold text-cloud">Log in to NESJA.OS</h1>
+          <p className="mb-8 mt-2 text-sm text-mist">One sign-in for every NESJA product your company uses. Customers, demo users and NESJA administrators all start here, then choose a product.</p>
           <SignInForm />
           <p className="mt-6 text-center text-sm text-mist"><a className="hover:text-cloud hover:underline" href={`${siteConfig.apps.signIn}/auth/forgot`}>Forgot your password?</a></p>
         </div>
         <div className="space-y-4">
           <div className="surface p-6">
             <h2 className="font-semibold text-cloud">New to NESJA?</h2>
-            <p className="mt-1 text-sm text-mist">Explore both products with synthetic data, no account needed.</p>
+            <p className="mt-1 text-sm text-mist">Explore NESJA.OS with synthetic data, no account needed.</p>
             <Link href={ctas.exploreDemo.href} className="mt-3 inline-block text-sm font-semibold text-teal hover:underline">{ctas.exploreDemo.label}</Link>
           </div>
           <div className="surface p-6">

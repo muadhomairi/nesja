@@ -247,5 +247,5 @@ export const journeyViews: Record<JourneyView, () => React.ReactElement> = {
 
 /** Representative screen for each module page. */
 export const moduleViews: Record<string, JourneyView> = {
-  pipeline: "pipeline", accounts: "active", quote: "quote", contracts: "contract", engage: "comms", success: "success", intelligence: "dashboard", ai: "ai",
+  marketing: "lead", pipeline: "pipeline", accounts: "active", quote: "quote", contracts: "contract", engage: "comms", success: "success", intelligence: "dashboard", ai: "ai",
 };

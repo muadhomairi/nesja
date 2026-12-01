@@ -73,7 +73,7 @@ export const roles: RoleSolution[] = [
       { title: "Shared qualification", body: "One agreed definition of a qualified lead, applied consistently." },
       { title: "Closed-loop attribution", body: "Follow campaigns through to opportunities, contracts and revenue." },
     ],
-    modules: ["pipeline", "engage", "intelligence", "accounts"],
+    modules: ["marketing", "pipeline", "intelligence", "accounts"],
   },
   {
     slug: "finance",
@@ -100,6 +100,19 @@ export const roles: RoleSolution[] = [
       { title: "Expansion into pipeline", body: "Growth opportunities flow straight back to sales with context." },
     ],
     modules: ["success", "contracts", "accounts", "engage"],
+  },
+  {
+    slug: "customer-experience",
+    role: "Customer Experience & Contact Centre",
+    headline: "Make every interaction count, and prove it.",
+    intro: "Run interactions, quality, workforce and coaching as one operation, with the commercial context of every customer one click away.",
+    challenges: ["Channels, quality and scheduling live in separate tools", "Quality is checked on a small sample, long after the fact", "Service performance and commercial results are never seen together"],
+    howNesjaHelps: [
+      { title: "One interaction timeline", body: "Calls, chat and messages for each customer in one place, with notes and outcomes." },
+      { title: "Explainable quality", body: "Evaluations and findings linked to the exact moment in the conversation, feeding coaching plans." },
+      { title: "Shared customer picture", body: "Service signals in NESJA Engage alongside accounts, contracts and renewals in NESJA.OS." },
+    ],
+    modules: ["engage", "accounts", "success", "intelligence"],
   },
 ];
 

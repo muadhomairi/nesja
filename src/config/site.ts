@@ -8,7 +8,7 @@ export const siteConfig = {
   category: "The Commercial Operating System",
   tagline: "One commercial fabric. Infinite intelligence.",
   description:
-    "NESJA.OS is the Commercial Operating System. It connects marketing, pipeline management, CPQ and quoting, contract management, communication, customer success and commercial intelligence in one AI-powered platform.",
+    "NESJA.OS is the Commercial Operating System: nine connected products for marketing, pipeline, accounts, quoting, contracts, customer engagement, customer success, intelligence and AI, running on one core.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** Where "Sign in" ultimately sends users once the NESJA application is connected. */
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "",

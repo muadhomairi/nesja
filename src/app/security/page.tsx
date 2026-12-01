@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/security",
 });
 
-const tone = (s: TrustItem["status"]) => (s === "achieved" ? "teal" : s === "in-progress" ? "signal" : "neutral") as "teal" | "signal" | "neutral";
+const tone = (s: TrustItem["status"]) => (s === "achieved" || s === "implemented" ? "teal" : s === "in-progress" ? "signal" : "neutral") as "teal" | "signal" | "neutral";
 
 function StatusList({ items }: { items: TrustItem[] }) {
   return (

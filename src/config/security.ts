@@ -3,12 +3,13 @@
  *
  * status:
  *  - "achieved"    → shown as achieved. ONLY set after the certificate/report exists.
+ *  - "implemented" → a control that is in the product today (shown as "In place"). Evidence in `evidence`.
  *  - "in-progress" → shown as "In progress" (an audit is actually underway).
  *  - "planned"     → shown as "Planned".
  *  - "hidden"      → not rendered.
  * Never mark anything achieved without evidence. Defaults are conservative.
  */
-export type TrustStatus = "achieved" | "in-progress" | "planned" | "hidden";
+export type TrustStatus = "achieved" | "implemented" | "in-progress" | "planned" | "hidden";
 
 export interface TrustItem {
   id: string;
@@ -16,6 +17,8 @@ export interface TrustItem {
   description: string;
   status: TrustStatus;
   evidenceUrl?: string;
+  /** Internal evidence for an "implemented" control (repository path or PR). Not rendered. */
+  evidence?: string;
 }
 
 export const certifications: TrustItem[] = [
@@ -25,14 +28,15 @@ export const certifications: TrustItem[] = [
 ];
 
 export const controls: TrustItem[] = [
-  { id: "encryption", name: "Encryption", description: "Encryption of customer data in transit and at rest.", status: "planned" },
-  { id: "sso", name: "Single sign-on (SSO)", description: "Sign in through your corporate identity provider.", status: "planned" },
-  { id: "mfa", name: "Multi-factor authentication", description: "A second factor for every user sign-in.", status: "planned" },
-  { id: "rbac", name: "Role-based access control", description: "Permissions scoped by role, team and record.", status: "planned" },
-  { id: "audit", name: "Audit trails", description: "A record of who changed what, and when.", status: "planned" },
+  { id: "encryption", name: "Encryption", description: "HTTPS for all traffic, with HSTS. Data at rest is encrypted by our hosting provider.", status: "implemented", evidence: "nesja next.config.ts HSTS; Vercel TLS; Supabase encryption at rest" },
+  { id: "isolation", name: "Company data isolation", description: "Each company's records are separated at the database level in our multi-company platform.", status: "implemented", evidence: "nesja-commercial-hub PR #4 (row-level isolation, isolation tests)" },
+  { id: "mfa", name: "Multi-factor authentication", description: "An authenticator-app second factor that every user can turn on.", status: "implemented", evidence: "nesja-commercial-hub src/app/(app)/account/mfa-panel.tsx" },
+  { id: "rbac", name: "Role-based access control", description: "Permissions scoped by role and product, in NESJA.OS and NESJA Engage.", status: "implemented", evidence: "nesja-commercial-hub roles and entitlements (PR #10); nesja-engage permissions catalogue" },
+  { id: "audit", name: "Audit trails", description: "A record of who changed what, and when.", status: "implemented", evidence: "nesja-commercial-hub crm.audit_log; nesja-engage append-only ledger" },
+  { id: "sso", name: "Single sign-on with your identity provider", description: "Sign in through your corporate identity provider (SAML or OpenID Connect).", status: "planned" },
   { id: "backups", name: "Backups", description: "Regular, tested backups of customer data.", status: "planned" },
   { id: "dr", name: "Disaster recovery", description: "Documented recovery objectives and procedures.", status: "planned" },
-  { id: "residency", name: "Data residency", description: "Choice of hosting region for customer data.", status: "planned" },
+  { id: "residency", name: "Data residency", description: "Customer data is hosted in the EU (Frankfurt) today. A choice of hosting region is planned.", status: "planned" },
   { id: "sovereign", name: "Sovereign hosting", description: "Deployment within national or sovereign cloud environments for regulated organisations.", status: "planned" },
 ];
 
@@ -43,5 +47,5 @@ export const securityPrinciples = [
   { title: "Built for regulated industries", body: "Our architecture is designed for dedicated, private and sovereign deployment models." },
 ];
 
-export const statusLabel: Record<TrustStatus, string> = { achieved: "Achieved", "in-progress": "In progress", planned: "Planned", hidden: "" };
+export const statusLabel: Record<TrustStatus, string> = { achieved: "Achieved", implemented: "In place", "in-progress": "In progress", planned: "Planned", hidden: "" };
 export const visible = (items: TrustItem[]) => items.filter((i) => i.status !== "hidden");

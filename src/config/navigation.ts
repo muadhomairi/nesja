@@ -22,14 +22,14 @@ export const mainNav: NavItem[] = [
     label: "Products",
     groups: [
       {
-        title: "NESJA products",
+        title: "NESJA.OS",
         links: [
-          { label: "NESJA.OS", href: "/platform", description: "The Commercial Operating System: pipeline, costing, proposals, contracts and renewals" },
-          { label: "NESJA Engage", href: "/engage", description: "Customer experience and contact centre operations" },
-          { label: "Explore the demo", href: "/demo", description: "See both products with synthetic data, no sign-up" },
+          { label: "NESJA.OS overview", href: "/platform", description: "One Commercial Operating System. Nine connected products." },
+          { label: "Explore the demo", href: "/demo", description: "See NESJA.OS working with synthetic data, no sign-up" },
+          { label: "What's new", href: "/whats-new", description: "Milestones and what is available today" },
         ],
       },
-      { title: "NESJA.OS modules", links: modules.map((m) => ({ label: m.name, href: `/platform/${m.slug}`, description: m.summary })) },
+      { title: "The nine products", links: modules.map((m) => ({ label: m.name, href: `/platform/${m.slug}`, description: m.promise })) },
     ],
     feature: { eyebrow: "Category", title: "What is a Commercial Operating System?", body: "Why connecting the commercial lifecycle beats adding another point tool.", href: "/resources/commercial-operating-system-manifesto", cta: "Read the Manifesto" },
   },
@@ -49,6 +49,7 @@ export const mainNav: NavItem[] = [
         links: [
           { label: "NESJA Perspectives", href: "/resources", description: "Research, operating models and product insights" },
           { label: "The Commercial OS Manifesto", href: "/resources/commercial-operating-system-manifesto", description: "Our point of view on the category" },
+          { label: "What's new", href: "/whats-new", description: "Milestones, releases and availability" },
           { label: "Customers", href: "/customers", description: "Customer stories" },
           ...(features.ecosystemInNav ? [{ label: "Developers", href: "/developers" }, { label: "Marketplace", href: "/marketplace" }] : []),
         ],
@@ -73,9 +74,9 @@ export const mainNav: NavItem[] = [
 ];
 
 export const footerNav: NavGroup[] = [
-  { title: "Products", links: [{ label: "NESJA.OS", href: "/platform" }, { label: "NESJA Engage", href: "/engage" }, { label: "Explore the demo", href: "/demo" }, ...modules.map((m) => ({ label: m.label, href: `/platform/${m.slug}` })), { label: "Pricing", href: "/pricing" }] },
+  { title: "NESJA.OS", links: [{ label: "Overview", href: "/platform" }, ...modules.map((m) => ({ label: m.name, href: `/platform/${m.slug}` })), { label: "Explore the demo", href: "/demo" }, { label: "Pricing", href: "/pricing" }] },
   { title: "Solutions", links: [{ label: "All solutions", href: "/solutions" }, ...roles.slice(0, 5).map((r) => ({ label: r.role, href: `/solutions/${r.slug}` })), { label: "Industries", href: "/industries" }] },
-  { title: "Resources", links: [{ label: "NESJA Perspectives", href: "/resources" }, { label: "Manifesto", href: "/resources/commercial-operating-system-manifesto" }, { label: "Customer stories", href: "/customers" }, { label: "Integrations", href: "/integrations" }] },
+  { title: "Resources", links: [{ label: "What's new", href: "/whats-new" }, { label: "NESJA Perspectives", href: "/resources" }, { label: "Manifesto", href: "/resources/commercial-operating-system-manifesto" }, { label: "Customer stories", href: "/customers" }, { label: "Integrations", href: "/integrations" }] },
   { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Security", href: "/security" }, { label: "Partners", href: "/partners" }, { label: "Contact Sales", href: "/contact?type=sales" }, { label: "Request a Demo", href: "/book-demo" }, { label: "Log in", href: "/login" }] },
 ];
 

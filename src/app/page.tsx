@@ -33,8 +33,8 @@ export default function HomePage() {
       <ProofStrip />
       <Problem />
       <Category />
-      <Section id="platform" eyebrow="The platform" title="Different commercial functions. One intelligent operating system."
-        intro="NESJA.OS is one core with connected modules. Each does its job well. Together they share one customer, one process and one source of truth.">
+      <Section id="platform" eyebrow="One operating system. Nine products." title="Different commercial functions. One intelligent operating system."
+        intro="NESJA.OS is one core with nine connected products. Each does its job well. Together they share one customer, one process and one source of truth.">
         <SystemMap />
       </Section>
       <Section id="journey" className="border-t border-white/[0.06] bg-midnight-900/40" eyebrow="Product experience"
