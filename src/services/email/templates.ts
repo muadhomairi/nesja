@@ -6,7 +6,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const shell = (title: string, body: string) => `<!doctype html><html><body style="margin:0;background:#F5F7FB;font-family:Arial,Helvetica,sans-serif;color:#0C1324">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px">
-<tr><td style="background:#0C1324;padding:20px 28px;border-radius:12px 12px 0 0;color:#F5F7FB;font-weight:700;letter-spacing:.04em">NESJA<span style="color:#57C2E9">.OS</span></td></tr>
+<tr><td style="background:#0C1324;padding:20px 28px;border-radius:12px 12px 0 0;color:#F5F7FB;font-weight:700;letter-spacing:.04em">NESJA<span style="color:#12C6C2">.OS</span></td></tr>
 <tr><td style="padding:28px"><h1 style="font-size:20px;margin:0 0 16px">${esc(title)}</h1>${body}</td></tr>
 <tr><td style="padding:16px 28px;color:#5B6678;font-size:12px">${esc(siteConfig.name)} · ${esc(siteConfig.category)}</td></tr>
 </table></td></tr></table></body></html>`;

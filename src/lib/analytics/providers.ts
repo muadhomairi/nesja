@@ -55,7 +55,7 @@ export const consoleProvider: AnalyticsProvider = {
   category: "analytics",
   isConfigured: () => process.env.NODE_ENV !== "production",
   load: () => {},
-  track: (event, props) => console.info(`%c[analytics] ${event}`, "color:#57C2E9", props),
+  track: (event, props) => console.info(`%c[analytics] ${event}`, "color:#12C6C2", props),
   page: (path) => console.info(`%c[analytics] page_view`, "color:#4B6BFF", { path }),
 };
 
