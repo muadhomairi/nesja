@@ -11,7 +11,8 @@
  * month, annual billing vs monthly billing. It replaces the earlier
  * $99 / $84 / $74 / $64 term ladder; the old 15/25/35% term discounts are not
  * carried over (§8). Keep these values identical to the NESJA.OS versioned
- * commercial catalogue (nesja-commercial-hub), which is the source of truth.
+ * commercial catalogue (nesja-commercial-hub), which is the source of truth and is
+ * served at https://demo.nesja.ai/api/platform/catalogue. `npm run pricing:check` fails on any drift.
  */
 import type { CurrencyCode } from "./locales";
 
