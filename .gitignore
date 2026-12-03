@@ -7,3 +7,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# Cloudflare candidate (Phase III A-D1)
+.open-next
+.wrangler
