@@ -44,13 +44,21 @@ test("a product is only 'Available' if most of its capabilities are available", 
 test("pricing names an offer for every product and never includes a product that is not available", () => {
   for (const slug of portfolio) assert.ok(productOffers[slug], `no offer for ${slug}`);
   for (const e of pricingConfig.editions) {
-    for (const s of e.includedModules) assert.equal(modules.find((m) => m.slug === s)?.availability, "available", `${e.id} includes ${s}`);
+    for (const s of e.includedModules) {
+      const status = modules.find((m) => m.slug === s)?.availability;
+      if (status === "available") continue;
+      // Marketing is packaged in Essential/Professional (Phase II §6) but keeps its early-access status, which the
+      // edition must say out loud.
+      assert.equal(status, "early-access", `${e.id} includes ${s} (${status})`);
+      assert.ok(e.highlights.some((h) => /early access|^Everything in Professional/i.test(h)), `${e.id} must label ${s} as early access`);
+    }
   }
 });
 
-test("published prices are unchanged", () => {
-  assert.deepEqual(pricingConfig.editions.find((e) => e.id === "essential")?.priceBook, { USD: { monthly: 99, "12m": 84, "24m": 74, "36m": 64 } });
-  assert.equal(pricingConfig.editions.find((e) => e.id === "professional")?.priceBook, null);
+test("published prices match the rate card approved on 3 December 2026", () => {
+  assert.deepEqual(pricingConfig.editions.find((e) => e.id === "essential")?.priceBook, { USD: { monthly: 59, "12m": 49 } });
+  assert.deepEqual(pricingConfig.editions.find((e) => e.id === "professional")?.priceBook, { USD: { monthly: 119, "12m": 99 } });
+  assert.equal(pricingConfig.editions.find((e) => e.id === "enterprise")?.priceBook, null);
 });
 
 test("milestones are dated, in order, in the past and evidenced", () => {

@@ -2,7 +2,7 @@
  * Provider-independent analytics layer.
  *
  *   import { track } from "@/lib/analytics";
- *   track("pricing_duration_changed", { term: "24m", edition: "essential" });
+ *   track("pricing_duration_changed", { term: "12m", edition: "essential" });
  *
  * Events are queued until the visitor has made a consent choice, then
  * delivered only to providers whose consent category is granted.

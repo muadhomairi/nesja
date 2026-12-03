@@ -70,9 +70,9 @@ export function PricingExperience() {
 
 function TermSelector({ term, edition, currency, onChange }: { term: TermId; edition: EditionId; currency: CurrencyCode; onChange: (t: TermId) => void }) {
   return (
-    <fieldset className="mx-auto mb-10 max-w-3xl">
-      <legend className="mb-4 w-full text-center text-sm font-medium text-silver">Contract duration</legend>
-      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-midnight-800/60 p-1.5 sm:grid-cols-4">
+    <fieldset className="mx-auto mb-10 max-w-md">
+      <legend className="mb-4 w-full text-center text-sm font-medium text-silver">Billing</legend>
+      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-midnight-800/60 p-1.5">
         {pricingConfig.terms.map((t) => {
           const save = termSavingsPercent(edition, t.id, currency);
           const checked = t.id === term;
@@ -113,7 +113,7 @@ function EditionCards({ term, currency, seats }: { term: TermId; currency: Curre
                     <span className="text-sm text-mist">/ user / month</span>
                   </p>
                   <p className="mt-1.5 text-sm text-mist">
-                    {termDef.months === 1 ? "Billed monthly. No commitment." : `With a ${termDef.months}-month agreement.`}
+                    {termDef.months === 1 ? "Per named user. Billed monthly, no commitment." : "Per named user. Billed annually."}
                     {q.savingsPercent > 0 && <span className="text-teal-soft"> Save {q.savingsPercent}% vs monthly.</span>}
                   </p>
                 </>
@@ -177,7 +177,7 @@ function Calculator({ term, edition, seats, currency, onTerm, onEdition, onSeats
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="eyebrow mb-4 justify-center">Investment calculator</p>
         <h2 id="calc-title" className="text-display-md text-cloud">Model your agreement.</h2>
-        <p className="mt-4 text-lg text-mist">Choose an edition, team size and duration. Every figure updates as you go.</p>
+        <p className="mt-4 text-lg text-mist">Choose an edition, number of users and billing. Every figure updates as you go.</p>
       </div>
 
       <div className="grid overflow-hidden rounded-3xl border border-white/[0.08] bg-midnight-800/40 lg:grid-cols-[1.1fr_0.9fr]">
@@ -219,8 +219,8 @@ function Calculator({ term, edition, seats, currency, onTerm, onEdition, onSeats
           </div>
 
           <fieldset>
-            <legend className="mb-3 text-sm font-semibold text-cloud">Contract duration</legend>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <legend className="mb-3 text-sm font-semibold text-cloud">Billing</legend>
+            <div className="grid grid-cols-2 gap-2">
               {pricingConfig.terms.map((t) => {
                 const save = termSavingsPercent(edition, t.id, currency);
                 return (
@@ -268,14 +268,14 @@ function Calculator({ term, edition, seats, currency, onTerm, onEdition, onSeats
                   </dd>
                 </dl>
                 <dl className="grid grid-cols-2 gap-4 border-t border-white/[0.06] pt-5">
-                  <Stat label={termDef.months === 1 ? "Monthly cost" : "Monthly equivalent"} value={formatMoney(q.monthlyCost, currency)} />
+                  <Stat label="Monthly cost" value={formatMoney(q.monthlyCost, currency)} />
                   <Stat label="Annual equivalent" value={formatMoney(q.annualCost, currency)} />
-                  <Stat label={termDef.months === 1 ? "Commitment" : `Total contract value (${termDef.months} mo)`} value={termDef.months === 1 ? "Month to month" : formatMoney(q.contractValue, currency)} strong />
-                  <Stat label="Total savings vs monthly" value={q.totalSavings > 0 ? `${formatMoney(q.totalSavings, currency)} (${q.savingsPercent}%)` : "—"} accent={q.totalSavings > 0} />
+                  <Stat label={termDef.months === 1 ? "Commitment" : "Billed each year"} value={termDef.months === 1 ? "Month to month" : formatMoney(q.contractValue, currency)} strong />
+                  <Stat label="Saving vs monthly billing" value={q.totalSavings > 0 ? `${formatMoney(q.totalSavings, currency)} (${q.savingsPercent}%)` : "—"} accent={q.totalSavings > 0} />
                 </dl>
               </div>
               <p className="mt-5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-mist">
-                {termDef.commitment} {termDef.months > 1 && `Savings compare the same users on monthly pricing for ${termDef.months} months.`} Implementation, integrations and usage-based consumption are quoted separately.
+                {termDef.commitment} {termDef.months > 1 && "The saving compares the same users on monthly billing for 12 months."} Implementation, integrations and usage-based consumption are customer-funded and quoted separately.
               </p>
               <p className="mt-4 text-xs text-mist">Includes: {included.join(", ")}</p>
               <div className="mt-auto grid gap-2 pt-8">
