@@ -34,6 +34,8 @@ export interface ProductModule {
   availability: ClaimStatus;
   /** One plain sentence explaining the availability, shown next to the badge. */
   availabilityNote: string;
+  /** Who the product is for (website review, Phase III §15 question 1). */
+  audience: string[];
   /** Business problems the product addresses. */
   problems: string[];
   /** Benefits. */
@@ -67,6 +69,7 @@ export const modules: ProductModule[] = [
     accent: "signal",
     availability: "early-access",
     availabilityNote: "In early access: you can see campaigns, audiences, scoring and attribution in the NESJA.OS demo. Campaign email delivery is simulated in the demo.",
+    audience: ["Founder-led and small B2B teams who want every website enquiry to reach an owner", "Marketing leads who need to show which campaigns create pipeline", "Companies already using NESJA Pipeline who want demand and sales in one system"],
     problems: ["Enquiries sit in inboxes instead of reaching sales", "Nobody can say which campaign created which deal", "Marketing and sales disagree on what a qualified lead is"],
     outcomes: ["Every enquiry reaches an owner the same day", "Campaigns judged by the pipeline they create", "One shared definition of a qualified lead"],
     capabilities: [
@@ -97,6 +100,7 @@ export const modules: ProductModule[] = [
     accent: "teal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo.",
+    audience: ["A single salesperson or founder who sells and also approves", "Sales teams of 5 to 500 people working tenders, bids and long sales cycles", "Professional services, outsourcing, staffing and managed-service businesses"],
     problems: ["Opportunities are tracked in spreadsheets and inboxes", "Ownership blurs at every handoff", "Forecasts change depending on who prepared them"],
     outcomes: ["One pipeline across every team and region", "Clear ownership at every stage", "Fewer opportunities lost between handoffs"],
     capabilities: [
@@ -107,7 +111,7 @@ export const modules: ProductModule[] = [
       { title: "Activities and My Work", body: "Tasks, meetings and next steps live on the record and in each person's work list.", status: "available", evidence: `${HUB}src/app/(app)/activities, my-work`, capabilityRef: "PIP" },
       { title: "Communications", body: "Compose and log commercial email and meetings against the account or opportunity they belong to.", status: "available", evidence: `${HUB}src/app/(app)/communications/compose, communications/meeting`, capabilityRef: "PIP" },
       { title: "Outlook capture", body: "Capture Outlook email and meetings into NESJA.OS from your Microsoft 365 tenant.", status: "custom", evidence: `${HUB}src/server/outlook, src/lib/outlook-capture.ts (needs the customer's Microsoft 365 app registration)`, capabilityRef: "PIP" },
-      { title: "Sales performance and incentives", body: "Objectives, sales incentive plans and team performance against scheduled revenue.", status: "available", evidence: `${HUB}src/app/(app)/performance`, capabilityRef: "PIP" },
+      { title: "Sales performance and incentives", body: "Objectives, sales incentive plans and team performance against scheduled revenue. Part of advanced Intelligence, included in Professional.", status: "available", evidence: `${HUB}src/app/(app)/performance`, capabilityRef: "PIP" },
     ],
     workflow: ["A lead is qualified and converted", "The opportunity moves through your stages with a clear owner", "A tender is assessed for bid / no-bid", "The solution moves to NESJA Quote", "The forecast updates for leadership"],
     integrations: ["Spreadsheet import (available)", "Website enquiries (available)", "Microsoft 365 Outlook (custom deployment)"],
@@ -127,6 +131,7 @@ export const modules: ProductModule[] = [
     accent: "signal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo.",
+    audience: ["Account managers who inherit customers and need the history fast", "Businesses with recurring customer contracts", "Leadership who want one record of each customer instead of several spreadsheets"],
     problems: ["Customer information is spread across people and systems", "New account owners start from nothing", "Meetings happen without the full picture"],
     outcomes: ["A single source of truth for every customer", "Faster onboarding for new account owners", "Relationship context available before every meeting"],
     capabilities: [
@@ -155,6 +160,7 @@ export const modules: ProductModule[] = [
     accent: "teal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo.",
+    audience: ["Companies that price people, services and materials, such as manpower, facilities and managed services", "Bid and pricing teams working with bills of quantities", "Owners who approve discounts and want margin visible before a quote goes out"],
     problems: ["Pricing lives in spreadsheets that only one person understands", "Discounts are approved in email, if at all", "Margin is discovered after the deal is signed"],
     outcomes: ["Quotes produced in minutes, not days", "Pricing and discount policy applied consistently", "Margin visible before a proposal leaves the building"],
     capabilities: [
@@ -184,6 +190,7 @@ export const modules: ProductModule[] = [
     accent: "signal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo. E-signature connects once your provider is chosen.",
+    audience: ["Companies with recurring service contracts and renewals", "Finance teams reconciling contract value with invoicing", "Delivery and account teams who must know what was promised"],
     problems: ["Signed agreements are hard to find", "Renewals and expiries arrive as surprises", "Contract value and invoiced revenue never reconcile"],
     outcomes: ["Commitments visible across the organisation", "No surprise renewals or expiries", "A clear trail from quote to signed agreement"],
     capabilities: [
@@ -212,6 +219,7 @@ export const modules: ProductModule[] = [
     accent: "teal",
     availability: "demo",
     availabilityNote: "Explore it in the hosted demo with synthetic data. Live calls need a phone server and carrier set up for your organisation.",
+    audience: ["Contact centres and customer service teams, from a few agents to large operations", "Outsourcing (BPO) providers running several client programmes", "Companies that buy Engage on its own, without NESJA.OS seats"],
     problems: ["Calls, chats and messages live in separate tools", "Quality is checked on a tiny sample, long after the fact", "Schedules, quality and coaching are run from spreadsheets"],
     outcomes: ["Every interaction in one timeline", "Quality findings tied to the exact moment in the conversation", "Coaching driven by evidence, not impressions"],
     capabilities: [
@@ -242,6 +250,7 @@ export const modules: ProductModule[] = [
     accent: "signal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo.",
+    audience: ["Account and customer-success managers who own renewals and growth", "Businesses whose revenue depends on keeping existing customers", "Leaders who want an early view of at-risk customers"],
     problems: ["Handoffs from sales arrive incomplete", "Churn risk is discovered at renewal", "Business reviews are assembled by hand"],
     outcomes: ["Clean handoff from sales to success", "Earlier visibility of churn risk", "Renewals managed well before the date"],
     capabilities: [
@@ -269,6 +278,7 @@ export const modules: ProductModule[] = [
     accent: "teal",
     availability: "available",
     availabilityNote: "Available in NESJA.OS today, and in the hosted demo.",
+    audience: ["Owners and leadership teams who want one set of numbers", "Sales managers running weekly pipeline and target reviews", "Finance teams who need forecasts tied to real records"],
     problems: ["Reports are reconciled by hand from different systems", "Every figure has a different definition", "Leadership sees performance only after someone assembles it"],
     outcomes: ["Forecasts leadership can trust", "No more reconciling reports from different systems", "Performance visible from team to board level"],
     capabilities: [
@@ -296,6 +306,7 @@ export const modules: ProductModule[] = [
     accent: "signal",
     availability: "roadmap",
     availabilityNote: "On the roadmap. Rule-based guidance is part of Pipeline and Accounts today, and AI in the Engage demo is simulated.",
+    audience: ["Teams planning governed AI on top of their commercial records", "Organisations that need to keep control of which AI provider sees their data"],
     problems: ["Teams spend hours preparing instead of selling", "Risks are noticed after they cost revenue", "Recommendations nobody can explain are not trusted"],
     outcomes: ["Risks surfaced before they become losses", "Less time preparing, more time selling", "Recommendations you can trace to a rule or a source"],
     capabilities: [

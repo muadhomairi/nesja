@@ -140,7 +140,7 @@ export const pricingConfig = {
     { id: "implementation", name: "Implementation services", description: "Configuration, data migration and enablement, scoped to your organisation.", model: "quoted", price: null, status: "available", category: "implementation" },
     { id: "integrations", name: "Integration packs", description: "Connections to ERP, finance, identity and communication platforms.", model: "quoted", price: null, status: "planned", category: "integration" },
     { id: "communication", name: "Communication consumption", description: "Usage-based messaging for WhatsApp, SMS and voice channels.", model: "usage", price: null, unit: "message / minute", status: "planned", category: "communication" },
-    { id: "ai-usage", name: "AI consumption", description: "Additional AI capacity beyond the allowance included with your edition.", model: "usage", price: null, unit: "AI credit", status: "planned", category: "ai" },
+    { id: "ai-usage", name: "AI consumption", description: "No AI usage is included in any edition. When NESJA AI is available, usage will be customer-funded, through your own provider key or a prepaid balance, and switched on only with your approval.", model: "usage", price: null, unit: "AI credit", status: "planned", category: "ai" },
   ] as AddOn[],
 };
 
@@ -151,14 +151,16 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Lead and opportunity management", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Configurable sales stages", values: { essential: true, professional: true, enterprise: true } },
-      { feature: "Account hierarchies and 360° view", values: { essential: true, professional: true, enterprise: true } },
-      { feature: "Territory and routing rules", values: { essential: "Standard", professional: "Advanced", enterprise: "Advanced" } },
+      { feature: "360° account view", values: { essential: true, professional: true, enterprise: true } },
+      { feature: "Account hierarchies and account plans", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
+      { feature: "Tenders and bid / no-bid", values: { essential: true, professional: true, enterprise: true } },
+      { feature: "Territory and routing rules", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
     ],
   },
   {
     group: "Quote & contracts",
     rows: [
-      { feature: "Product catalogue and price books", values: { essential: "Basic", professional: true, enterprise: true } },
+      { feature: "Product catalogue and price books", values: { essential: false, professional: true, enterprise: true } },
       { feature: "CPQ, BOQ and bundle configuration", values: { essential: false, professional: true, enterprise: true } },
       { feature: "Discount approval workflows", values: { essential: false, professional: true, enterprise: true } },
       { feature: "Contract lifecycle and obligations", values: { essential: false, professional: true, enterprise: true } },
@@ -179,7 +181,8 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Core dashboards and reporting", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Forecasting", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "Bid / no-bid, deal-win signals and meeting briefs", values: { essential: false, professional: true, enterprise: true } },
+      { feature: "Deal-win signals and meeting briefs (rule-based)", values: { essential: true, professional: true, enterprise: true } },
+      { feature: "Sales performance, objectives and incentives", values: { essential: false, professional: true, enterprise: true } },
       { feature: "NESJA AI", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
     ],
   },
