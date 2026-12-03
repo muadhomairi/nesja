@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Section";
 /** Pricing components beyond the licence: implementation, integrations and consumption. */
 export function AddOns() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {pricingConfig.addOns.map((a) => (
         <div key={a.id} className="surface p-6">
           <div className="flex items-start justify-between gap-2">

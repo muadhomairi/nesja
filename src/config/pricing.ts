@@ -6,14 +6,16 @@
  * data show is derived from this file via src/lib/pricing/calculate.ts.
  * UI components must never hard-code prices, discounts or savings.
  *
- * Values are published on the live site. Essential uses the ladder from the
- * original brief ($99 / $84 / $74 / $64). Professional values follow the same
- * discount ladder and are awaiting confirmation by NESJA commercial
- * leadership — confirm or correct them here.
+ * Values are published on the live site. Rate card approved by the founder on
+ * 3 December 2026 (Project Accelerate Phase II §5, §7): per named user per
+ * month, annual billing vs monthly billing. It replaces the earlier
+ * $99 / $84 / $74 / $64 term ladder; the old 15/25/35% term discounts are not
+ * carried over (§8). Keep these values identical to the NESJA.OS versioned
+ * commercial catalogue (nesja-commercial-hub), which is the source of truth.
  */
 import type { CurrencyCode } from "./locales";
 
-export type TermId = "monthly" | "12m" | "24m" | "36m";
+export type TermId = "monthly" | "12m";
 export type EditionId = "essential" | "professional" | "enterprise";
 export type BillingFrequency = "monthly" | "annual" | "upfront";
 
@@ -70,7 +72,7 @@ export const pricingConfig = {
   defaultCurrency: "USD" as CurrencyCode,
   defaultEdition: "essential" as EditionId,
   defaultTerm: "monthly" as TermId, // Never pre-select a long-term commitment.
-  defaultSeats: 50,
+  defaultSeats: 10,
   /** Seat counts offered as quick presets in the calculator. */
   seatPresets: [10, 25, 50, 100, 250, 500, 1000, 5000] as number[],
   /** At or above this, the calculator recommends a tailored Enterprise agreement. */
@@ -84,13 +86,13 @@ export const pricingConfig = {
    */
   volumeTiers: [] as VolumeTier[],
   /** Publish prices in structured data (schema.org Offer). Keep false until all prices are confirmed. */
-  publishStructuredOffers: false,
+  publishStructuredOffers: true,
+  /** Version of the approved rate card shown on the site. */
+  rateCardVersion: "2026-12-03",
 
   terms: [
-    { id: "monthly", label: "Monthly", shortLabel: "Monthly", months: 1, commitment: "No long-term commitment. Billed monthly.", billing: ["monthly"] },
-    { id: "12m", label: "12 Months", shortLabel: "12 mo", months: 12, commitment: "12-month agreement. Price shown per user, per month.", billing: ["annual", "monthly"] },
-    { id: "24m", label: "24 Months", shortLabel: "24 mo", months: 24, commitment: "24-month agreement. Price shown per user, per month.", billing: ["annual", "monthly"], highlight: "most-popular" },
-    { id: "36m", label: "36 Months", shortLabel: "36 mo", months: 36, commitment: "36-month agreement. Price shown per user, per month.", billing: ["annual", "monthly"] },
+    { id: "monthly", label: "Monthly billing", shortLabel: "Monthly", months: 1, commitment: "Billed monthly. No long-term commitment.", billing: ["monthly"] },
+    { id: "12m", label: "Annual billing", shortLabel: "Annual", months: 12, commitment: "12-month subscription, billed annually. Price shown per user, per month.", billing: ["annual"] },
   ] as ContractTerm[],
 
   editions: [
@@ -98,10 +100,10 @@ export const pricingConfig = {
       id: "essential",
       name: "Essential",
       tagline: "Core commercial execution",
-      description: "Pipeline, accounts and activity in one connected system for teams standardising how they sell.",
-      priceBook: { USD: { monthly: 99, "12m": 84, "24m": 74, "36m": 64 } },
-      includedModules: ["pipeline", "accounts", "intelligence"],
-      highlights: ["Lead, opportunity and pipeline management", "360° accounts and contacts", "Email and activity tracking", "Standard dashboards"],
+      description: "Demand, customers, opportunities and core reporting in one connected system, from day one.",
+      priceBook: { USD: { monthly: 59, "12m": 49 } },
+      includedModules: ["marketing", "pipeline", "accounts", "intelligence"],
+      highlights: ["Core NESJA Marketing (early access)", "Lead, opportunity and pipeline management", "360° accounts and contacts", "Core dashboards and reporting", "1,000 marketing contacts per organisation"],
       cta: "book-demo",
       minSeats: 1,
     },
@@ -109,13 +111,11 @@ export const pricingConfig = {
       id: "professional",
       name: "Professional",
       tagline: "Advanced commercial operations",
-      description: "Adds quoting, contracts and customer success so the full commercial lifecycle runs on NESJA.",
-      // Genesis (approval H-1 open): the proposed ladder $139 / $118 / $104 / $90 is not approved, so it is not
-      // published. Professional is quoted by Sales until NESJA commercial leadership confirms a price.
-      priceBook: null,
-      includedModules: ["pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
-      highlights: ["Everything in Essential", "CPQ, BOQ and bundle configuration", "Contract lifecycle and obligations", "Customer success and renewals", "Forecasting"],
-      cta: "talk-to-sales",
+      description: "The complete commercial lifecycle: demand, opportunities, quotes, contracts, customer success and advanced intelligence.",
+      priceBook: { USD: { monthly: 119, "12m": 99 } },
+      includedModules: ["marketing", "pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
+      highlights: ["Everything in Essential", "Advanced NESJA Marketing (early access)", "CPQ, BOQ and bundle configuration", "Contract lifecycle and obligations", "Customer success and renewals", "Advanced intelligence and forecasting", "5,000 marketing contacts per organisation"],
+      cta: "book-demo",
       minSeats: 1,
       recommended: true,
     },
@@ -125,7 +125,7 @@ export const pricingConfig = {
       tagline: "Organisation-wide Commercial OS",
       description: "For organisations running every commercial motion on NESJA, with dedicated environments and advanced governance.",
       priceBook: null,
-      includedModules: ["pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
+      includedModules: ["marketing", "pipeline", "accounts", "intelligence", "quote", "contracts", "success"],
       highlights: ["Everything in Professional", "Dedicated environment on request", "Advanced integrations and governance", "Enterprise security reviews"],
       suitableFor: ["Large enterprises", "Private cloud", "Sovereign hosting", "Advanced integrations", "Enterprise security", "Dedicated environment", "High-volume communication", "Custom AI deployment"],
       cta: "talk-to-sales",
@@ -135,6 +135,7 @@ export const pricingConfig = {
 
   /** Pricing components beyond the licence: implementation, integrations and consumption. */
   addOns: [
+    { id: "marketing-contacts", name: "Additional marketing contacts", description: "Extra marketing contacts beyond your organisation's allowance (1,000 in Essential, 5,000 in Professional). Added only with your consent; never charged automatically.", model: "flat-monthly", price: 5, unit: "per 1,000 contacts / month", status: "available", category: "module" },
     { id: "implementation", name: "Implementation services", description: "Configuration, data migration and enablement, scoped to your organisation.", model: "quoted", price: null, status: "available", category: "implementation" },
     { id: "integrations", name: "Integration packs", description: "Connections to ERP, finance, identity and communication platforms.", model: "quoted", price: null, status: "planned", category: "integration" },
     { id: "communication", name: "Communication consumption", description: "Usage-based messaging for WhatsApp, SMS and voice channels.", model: "usage", price: null, unit: "message / minute", status: "planned", category: "communication" },
@@ -167,14 +168,15 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
     rows: [
       { feature: "Email and activity tracking", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Customer success and renewals", values: { essential: false, professional: true, enterprise: true } },
-      { feature: "NESJA Engage (contact centre, WhatsApp, SMS, voice)", values: { essential: "Quoted separately", professional: "Quoted separately", enterprise: "Quoted separately" } },
-      { feature: "NESJA Marketing", values: { essential: "Early access", professional: "Early access", enterprise: "Early access" } },
+      { feature: "NESJA Engage (contact centre)", values: { essential: "Separate subscription", professional: "Separate subscription", enterprise: "Separate subscription" } },
+      { feature: "NESJA Marketing (early access)", values: { essential: "Core", professional: "Advanced", enterprise: "Advanced" } },
+      { feature: "Marketing contacts included per organisation", values: { essential: "1,000", professional: "5,000", enterprise: "Agreed" } },
     ],
   },
   {
     group: "Intelligence & AI",
     rows: [
-      { feature: "Standard dashboards", values: { essential: true, professional: true, enterprise: true } },
+      { feature: "Core dashboards and reporting", values: { essential: true, professional: true, enterprise: true } },
       { feature: "Forecasting", values: { essential: false, professional: true, enterprise: true } },
       { feature: "Bid / no-bid, deal-win signals and meeting briefs", values: { essential: false, professional: true, enterprise: true } },
       { feature: "NESJA AI", values: { essential: "Roadmap", professional: "Roadmap", enterprise: "Roadmap" } },
@@ -193,27 +195,67 @@ export const comparisonGroups: { group: string; rows: { feature: string; values:
 ];
 
 /**
- * How each of the nine products is offered. Prices above are unchanged; this only states which edition includes a
- * product, or that it is quoted separately. Availability comes from the claims register (src/config/modules.ts).
+ * How each of the nine products is offered: which edition includes it, or that it is a separate subscription. Availability comes from the claims register (src/config/modules.ts).
  */
 export const productOffers: Record<string, string> = {
-  marketing: "Early access, by arrangement",
+  marketing: "Core in Essential, advanced in Professional (early access)",
   pipeline: "Included from Essential",
   accounts: "Included from Essential",
   quote: "Included from Professional",
   contracts: "Included from Professional",
-  engage: "Separate subscription, quoted by Sales",
+  engage: "Separate subscription: Engage Essential or Professional, per named or concurrent agent",
   success: "Included from Professional",
-  intelligence: "Standard dashboards from Essential; forecasting from Professional",
+  intelligence: "Core from Essential; advanced intelligence and forecasting from Professional",
   ai: "On the roadmap. Rule-based guidance is included in Pipeline and Accounts",
 };
 
+/**
+ * NESJA Engage rate card (approved 3 December 2026, mandate §5.3–5.5). Per agent per month. A named agent licence
+ * belongs to one person; a concurrent licence covers one agent signed in at a time, shared across a team.
+ * Engage can be bought without NESJA.OS user seats. No minimum seats, commitment terms or discounts are set.
+ */
+export interface EngagePlan {
+  id: "engage-essential" | "engage-professional";
+  name: string;
+  tagline: string;
+  description: string;
+  priceBook: Partial<Record<CurrencyCode, { named: number; concurrent: number }>>;
+  highlights: string[];
+}
+
+export const engagePlans: EngagePlan[] = [
+  {
+    id: "engage-essential",
+    name: "Engage Essential",
+    tagline: "Run your contact centre",
+    description: "An accessible entry point for teams establishing or operating a contact centre or customer experience team.",
+    priceBook: { USD: { named: 29, concurrent: 45 } },
+    highlights: ["Unified inbox, cases and customer 360", "Website chat and interactions ledger", "Queues, routing and supervisor view", "Core contact centre reporting"],
+  },
+  {
+    id: "engage-professional",
+    name: "Engage Professional",
+    tagline: "Advanced customer experience operations",
+    description: "For operations that manage quality, people and performance at scale.",
+    priceBook: { USD: { named: 59, concurrent: 89 } },
+    highlights: ["Everything in Engage Essential", "Quality management and coaching", "Workforce management", "Operational assurance and advanced reporting"],
+  },
+];
+
+/** Shown under the Engage plans. Live voice and AI are customer-funded and set up per customer. */
+export const engageNotes = [
+  "Engage does not require NESJA.OS user seats. Customers using both share one sign-in and one customer record.",
+  "Telephony numbers, carrier minutes, messaging and AI usage are customer-funded and set up for your organisation; they are not included in agent prices.",
+];
+
 export const pricingFaqs = [
-  { q: "How does contract length affect price?", a: "Longer agreements carry a lower price per user. Every price on this page states the commitment period it belongs to, and the calculator shows the total contract value before you speak to anyone." },
-  { q: "Is the monthly price a commitment?", a: "No. Monthly pricing carries no long-term commitment. Prices for 12, 24 and 36-month terms are shown as a per-user monthly equivalent of a fixed-term agreement." },
-  { q: "What is not included in the licence price?", a: "Implementation services, integration packs and usage-based consumption such as messaging and additional AI capacity are scoped separately. We quote these transparently before you commit." },
-  { q: "Can we buy one product on its own?", a: "Yes. Each NESJA.OS product can be adopted on its own, and the products you add later join the same core. Tell us which products you need and we will propose the right edition or bundle." },
-  { q: "Can we start with some teams and expand?", a: "Yes. Many organisations start with one or two teams. Your agreement can be expanded as more teams move onto NESJA, and your account team will confirm how additional users are priced." },
+  { q: "What is the difference between annual and monthly billing?", a: "Annual billing is a 12-month subscription paid yearly, at a lower price per user. Monthly billing carries no long-term commitment. Both prices are shown per named user, per month." },
+  { q: "What is a named user?", a: "A named user is one person with their own NESJA sign-in. Licences can be reassigned when someone leaves." },
+  { q: "How do marketing contact allowances work?", a: "Essential includes 1,000 marketing contacts and Professional 5,000, shared across your organisation. Ordinary CRM records, archived, unsubscribed and suppressed contacts do not count. Additional contacts cost USD 5 a month per 1,000, and are only added with your consent." },
+  { q: "How is NESJA Engage priced?", a: "Engage is a separate subscription, per agent per month: Engage Essential USD 29 per named agent or USD 45 per concurrent agent, Engage Professional USD 59 per named agent or USD 89 per concurrent agent. You can subscribe to Engage without NESJA.OS user seats." },
+  { q: "What is not included in the licence price?", a: "Implementation services, integration packs and usage-based consumption such as email volume, messaging, telephony and AI are customer-funded and scoped separately. We quote these transparently before you commit, and nothing chargeable is switched on without your approval." },
+  { q: "Can we buy one product on its own?", a: "NESJA.OS is offered as Essential or Professional, so your teams work in one connected system from day one. NESJA Engage can be bought on its own. Tell us what you need and we will propose the right edition." },
+  { q: "Can we start with some teams and expand?", a: "Yes. Start with the people who need NESJA today and add users as more teams move onto it, at the same per-user price." },
   { q: "Do you support local currencies?", a: "Pricing is displayed in USD. Contact NESJA for applicable regional or enterprise commercial terms." },
   { q: "Can we receive a formal proposal?", a: "Yes. Request a proposal with your edition, number of users and preferred term, and NESJA will prepare a commercial proposal for your organisation." },
 ];
