@@ -1,10 +1,10 @@
 # Website claims register
 
-Generated from `src/config/claims.ts` and `src/config/modules.ts` by `npm run claims:register`. Last review: 2026-12-01. Do not edit by hand.
+Generated from `src/config/claims.ts` and `src/config/modules.ts` by `npm run claims:register`. Last review: 2026-12-03. Do not edit by hand.
 
 Statuses: **Available**: In NESJA.OS today. Your company can use it once NESJA has set up your workspace. **Demo available**: Working in the hosted demo with synthetic data. Production use is arranged with NESJA. **Early access**: Being built or piloted. Offered to selected customers by arrangement. **Custom deployment**: Built, but needs setup specific to your organisation, such as your own carrier, provider account or licence. **Roadmap**: Planned. Not available today, and scope or timing may change.
 
-Totals: Available: 43 · Demo available: 9 · Early access: 9 · Custom deployment: 4 · Roadmap: 8
+Totals: Available: 46 · Demo available: 9 · Early access: 9 · Custom deployment: 4 · Roadmap: 8
 
 Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity register in muadhomairi/nesja-os `docs/genesis/maturity/`. Evidence without a repository prefix is in muadhomairi/nesja-commercial-hub; `engage:` is muadhomairi/nesja-engage.
 
@@ -14,8 +14,11 @@ Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity registe
 | CORE-W02 | platform | One NESJA sign-in opens NESJA.OS and NESJA Engage, with an app switcher and single sign-out. | Available | nesja-commercial-hub PR #10 + nesja-engage PR #11; browser acceptance J1–J7 (project files genesis-acceptance/results-signed-in.json) | CORE |
 | CORE-W03 | platform | Each company's data is isolated in a shared, multi-company platform. | Custom deployment | nesja-commercial-hub PR #4 (row-level isolation on 208 tables, isolation tests) and PR #5 | CORE |
 | CORE-W04 | platform | Hosted demonstrations of NESJA.OS and NESJA Engage with synthetic data. | Demo available | https://demo.nesja.ai and https://demo-engage.nesja.ai (hosted-demo banner, nesja-engage PR #10) | CORE |
-| CORE-W05 | platform | Self-service sign-up and free trial. | Roadmap | Built behind SELF_SIGNUP_ENABLED (nesja-commercial-hub PR #5) and switched off; website flag selfServeSignup off | CORE |
+| CORE-W05 | platform | Self-service company sign-up without talking to NESJA. | Roadmap | Built behind SELF_SIGNUP_ENABLED (nesja-commercial-hub PR #5) and switched off: https://demo.nesja.ai/signup returns 404 (checked 2026-12-03); website flag selfServeSignup off | CORE |
 | CORE-W06 | platform | Single sign-on with the customer's own identity provider (SAML / OIDC). | Roadmap | Not implemented; NESJA sign-in only | CORE |
+| CORE-W08 | platform | Trials a company starts from its own workspace when it needs them: 30 days (60 for Success), no automatic billing, data kept and exportable. | Available | nesja-commercial-hub PR #23 (catalogue trials, merged and live 2026-12-03); trial terms Q-1 approved by the owner 2026-12-03 (nesja-os PR #13); browser check c04 (project files accelerate-commercial/results-browser.json) | CORE |
+| CORE-W09 | platform | One person can hold several roles, and small teams can use owner approval where there is no second approver, with every approval recorded. | Available | nesja-commercial-hub PR #20 (several roles per person, owner approval mode; merged and live 2026-12-03) | CORE |
+| CORE-W10 | platform | Spreadsheet import checked before it runs, with all-or-nothing rollback. | Available | nesja-commercial-hub PR #20 (import rollback; merged and live 2026-12-03) | CORE |
 | CORE-W07 | platform | Email from NESJA.OS sent through the verified nesja.ai domain. | Available | Resend EU, nesja.ai verified 2026-11-30; nesja-commercial-hub PR #9 | CORE |
 | MKT-W00 | marketing | NESJA Marketing: In early access: you can see campaigns, audiences, scoring and attribution in the NESJA.OS demo. Campaign email delivery is simulated in the demo. | Early access | Derived from the capabilities below | MKT |
 | MKT-W01 | marketing | Website enquiry capture: Enquiries from your website arrive in NESJA.OS as leads with their source and campaign codes, ready to assign. | Early access | PR #10 website lead intake, PR #14 campaign tracking | MKT-03 |
@@ -34,7 +37,7 @@ Capability references (`MKT`, `PIP`, …) point at the NESJA.OS maturity registe
 | PIP-W05 | pipeline | Activities and My Work: Tasks, meetings and next steps live on the record and in each person's work list. | Available | src/app/(app)/activities, my-work | PIP |
 | PIP-W06 | pipeline | Communications: Compose and log commercial email and meetings against the account or opportunity they belong to. | Available | src/app/(app)/communications/compose, communications/meeting | PIP |
 | PIP-W07 | pipeline | Outlook capture: Capture Outlook email and meetings into NESJA.OS from your Microsoft 365 tenant. | Custom deployment | src/server/outlook, src/lib/outlook-capture.ts (needs the customer's Microsoft 365 app registration) | PIP |
-| PIP-W08 | pipeline | Sales performance and incentives: Objectives, sales incentive plans and team performance against scheduled revenue. | Available | src/app/(app)/performance | PIP |
+| PIP-W08 | pipeline | Sales performance and incentives: Objectives, sales incentive plans and team performance against scheduled revenue. Part of advanced Intelligence, included in Professional. | Available | src/app/(app)/performance | PIP |
 | ACC-W00 | accounts | NESJA Accounts: Available in NESJA.OS today, and in the hosted demo. | Available | Derived from the capabilities below | ACC |
 | ACC-W01 | accounts | Account 360: Contacts, opportunities, quotes, contracts and activity for a customer on one page. | Available | src/app/(app)/accounts/[id] (PR #1 Account 360) | ACC |
 | ACC-W02 | accounts | Contacts and buying committee: Map decision makers and influencers with their role in each pursuit. | Available | src/lib/deal-win.ts (buying committee) | ACC |

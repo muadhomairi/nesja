@@ -42,9 +42,9 @@ export const controls: TrustItem[] = [
 
 export const securityPrinciples = [
   { title: "Your data is yours", body: "Customer data belongs to the customer. We process it to deliver NESJA, and nothing else." },
-  { title: "Least privilege", body: "Access to customer environments is restricted, justified and reviewed." },
+  { title: "Least privilege", body: "Access to customer data is limited to the people who need it to deliver the service." },
   { title: "Transparency over claims", body: "We publish the status of every certification and control, including those on our roadmap." },
-  { title: "Built for regulated industries", body: "Our architecture is designed for dedicated, private and sovereign deployment models." },
+  { title: "Room to grow into dedicated hosting", body: "Customers share one isolated, multi-company platform today. Dedicated environments for Enterprise customers are offered on request, and sovereign hosting is planned." },
 ];
 
 export const statusLabel: Record<TrustStatus, string> = { achieved: "Achieved", implemented: "In place", "in-progress": "In progress", planned: "Planned", hidden: "" };

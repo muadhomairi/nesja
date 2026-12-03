@@ -36,7 +36,7 @@ export const claimStatuses: Record<ClaimStatus, { label: string; meaning: string
 export const claimStatusOrder: ClaimStatus[] = ["available", "demo", "early-access", "custom", "roadmap"];
 
 /** Last full review of the register against the repositories and live deployments. */
-export const claimsReviewedOn = "2026-12-01";
+export const claimsReviewedOn = "2026-12-03";
 
 export interface Evidence {
   status: ClaimStatus;
@@ -58,8 +58,11 @@ export const platformClaims: Claim[] = [
   { id: "CORE-W02", product: "platform", claim: "One NESJA sign-in opens NESJA.OS and NESJA Engage, with an app switcher and single sign-out.", status: "available", evidence: "nesja-commercial-hub PR #10 + nesja-engage PR #11; browser acceptance J1–J7 (project files genesis-acceptance/results-signed-in.json)", capabilityRef: "CORE" },
   { id: "CORE-W03", product: "platform", claim: "Each company's data is isolated in a shared, multi-company platform.", status: "custom", evidence: "nesja-commercial-hub PR #4 (row-level isolation on 208 tables, isolation tests) and PR #5", capabilityRef: "CORE" },
   { id: "CORE-W04", product: "platform", claim: "Hosted demonstrations of NESJA.OS and NESJA Engage with synthetic data.", status: "demo", evidence: "https://demo.nesja.ai and https://demo-engage.nesja.ai (hosted-demo banner, nesja-engage PR #10)", capabilityRef: "CORE" },
-  { id: "CORE-W05", product: "platform", claim: "Self-service sign-up and free trial.", status: "roadmap", evidence: "Built behind SELF_SIGNUP_ENABLED (nesja-commercial-hub PR #5) and switched off; website flag selfServeSignup off", capabilityRef: "CORE" },
+  { id: "CORE-W05", product: "platform", claim: "Self-service company sign-up without talking to NESJA.", status: "roadmap", evidence: "Built behind SELF_SIGNUP_ENABLED (nesja-commercial-hub PR #5) and switched off: https://demo.nesja.ai/signup returns 404 (checked 2026-12-03); website flag selfServeSignup off", capabilityRef: "CORE" },
   { id: "CORE-W06", product: "platform", claim: "Single sign-on with the customer's own identity provider (SAML / OIDC).", status: "roadmap", evidence: "Not implemented; NESJA sign-in only", capabilityRef: "CORE" },
+  { id: "CORE-W08", product: "platform", claim: "Trials a company starts from its own workspace when it needs them: 30 days (60 for Success), no automatic billing, data kept and exportable.", status: "available", evidence: "nesja-commercial-hub PR #23 (catalogue trials, merged and live 2026-12-03); trial terms Q-1 approved by the owner 2026-12-03 (nesja-os PR #13); browser check c04 (project files accelerate-commercial/results-browser.json)", capabilityRef: "CORE" },
+  { id: "CORE-W09", product: "platform", claim: "One person can hold several roles, and small teams can use owner approval where there is no second approver, with every approval recorded.", status: "available", evidence: "nesja-commercial-hub PR #20 (several roles per person, owner approval mode; merged and live 2026-12-03)", capabilityRef: "CORE" },
+  { id: "CORE-W10", product: "platform", claim: "Spreadsheet import checked before it runs, with all-or-nothing rollback.", status: "available", evidence: "nesja-commercial-hub PR #20 (import rollback; merged and live 2026-12-03)", capabilityRef: "CORE" },
   { id: "CORE-W07", product: "platform", claim: "Email from NESJA.OS sent through the verified nesja.ai domain.", status: "available", evidence: "Resend EU, nesja.ai verified 2026-11-30; nesja-commercial-hub PR #9", capabilityRef: "CORE" },
 ];
 

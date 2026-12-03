@@ -14,6 +14,8 @@ import { TrackOnView } from "@/components/analytics/TrackOnView";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { ctas } from "@/config/ctas";
+import { productOffers } from "@/config/pricing";
+import { getStartedSteps } from "@/config/get-started";
 
 type Params = { params: Promise<{ module: string }> };
 
@@ -51,7 +53,13 @@ export default async function ModulePage({ params }: Params) {
         </div>
       </section>
 
-      <Section id="problems" eyebrow={m.promise} title="The problems it solves.">
+      <Section id="who" eyebrow="Who it's for" title={`Built for teams like yours.`}>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {m.audience.map((a) => <li key={a} className="surface p-6 text-silver">{a}</li>)}
+        </ul>
+      </Section>
+
+      <Section id="problems" className="border-t border-white/[0.06]" eyebrow={m.promise} title="The problems it solves.">
         <ul className="grid gap-4 md:grid-cols-3">
           {m.problems.map((p) => <li key={p} className="surface p-6 text-silver">{p}</li>)}
         </ul>
@@ -101,6 +109,16 @@ export default async function ModulePage({ params }: Params) {
             <a href="/integrations" className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">All integrations</a>
           </div>
         </div>
+      </Section>
+
+      <Section id="get-started" className="border-t border-white/[0.06]" eyebrow="Get started" title={`How to start with ${m.name}.`} intro={productOffers[m.slug]}>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {getStartedSteps(m.slug).map((s, i) => (
+            <li key={s.title} className="surface p-6"><span className="text-xs font-semibold text-teal">Step {i + 1}</span>
+              <h3 className="mt-1 font-semibold text-cloud">{s.title}</h3><p className="mt-2 text-sm leading-relaxed text-mist">{s.body}</p>
+              {s.href && <a href={s.href} className="mt-3 inline-block text-sm font-semibold text-teal hover:underline">{s.link}</a>}</li>
+          ))}
+        </ol>
       </Section>
 
       <Section id="connected" className="border-t border-white/[0.06]" eyebrow="Powerful individually. Extraordinary together." title={`${m.name} works with`} intro="Every product runs on one core, so context moves with the work instead of being re-keyed. Start with one product and add others when you are ready.">
