@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "claims:register": "tsx scripts/claims-register.ts"
+    "claims:register": "tsx scripts/claims-register.ts",
+    "pricing:check": "tsx scripts/check-catalogue.ts"
   },
   "engines": {
     "node": ">=18.18"
